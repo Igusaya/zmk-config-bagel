@@ -1,0 +1,18 @@
+# scripts/zmk.mjs が作ったファイル
+
+if SHIELD_BAGEL_LEFT
+
+config ZMK_KEYBOARD_NAME
+    default "bagel"
+
+config ZMK_SPLIT_ROLE_CENTRAL
+    default y
+
+endif
+
+if SHIELD_BAGEL_LEFT || SHIELD_BAGEL_RIGHT
+
+config ZMK_SPLIT
+    default y
+
+endif

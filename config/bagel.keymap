@@ -1,0 +1,158 @@
+/*
+ * bagel のキーマップ（仮）。組み立てて使いながら調整する。
+ *
+ * 元にしたもの：
+ *   MAC        ErgoDash mini（../qmk_firmware/keyboards/ergodash/mini/keymaps/igusaya）のベース
+ *   WIN・GAME  Corne（../qmk_firmware/keyboards/crkbd/keymaps/igusaya）の QWERTY・GAME を bagel の並びに置き換えたもの
+ *   LOWER・RAISE・GAME_LOWER も同じく ErgoDash mini と Corne から
+ *
+ * 切り替え：Lower と Raise を同時に押すと ADJUST。ADJUST の Esc = MAC、Q = WIN、W = GAME。
+ *   ZMK は電源を切ると MAC に戻る（土台のレイヤーを覚えておく仕組みがない）。
+ *
+ * 前提：Mac も Windows も、キーボードの種類は US（ANSI）配列。
+ *
+ * キーの並び（左手 | 右手。右手は内側から外側へ）
+ *   Esc   Q   W   E   R   T            |          Y   U   I   O   P   ¥
+ *   Tab   A   S   D   F   G   [        |      ]   H   J   K   L   ;   '
+ *   Shift Z   X   C   V   B   Caps     |  FQuit   N   M   ,   .   /   Shift
+ *   Cmd  Opt Ctrl 英数 Lower Space Del | Bksp Enter Raise かな Cmd Opt Ctrl
+ *   （Caps・FQuit と下の段の Lower 〜 Bksp は親指ブロック）
+ */
+
+#include <behaviors.dtsi>
+#include <dt-bindings/zmk/keys.h>
+#include <dt-bindings/zmk/bt.h>
+#include <dt-bindings/zmk/outputs.h>
+
+#define MAC        0
+#define WIN        1
+#define GAME       2
+#define LOWER      3
+#define RAISE_MAC  4
+#define RAISE_WIN  5
+#define GAME_LOWER 6
+#define ADJUST     7
+
+/ {
+    behaviors {
+        // ¥ キー（Mac）：Option + Y で ¥、Shift と一緒なら |（ErgoDash mini の M_YEN と同じ）
+        yen_mac: yen_mac {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&kp LA(Y)>, <&kp PIPE>;
+            mods = <(MOD_LSFT|MOD_RSFT)>;
+        };
+    };
+
+    // Lower と Raise を同時に押すと ADJUST
+    conditional_layers {
+        compatible = "zmk,conditional-layers";
+        adjust_mac {
+            if-layers = <LOWER RAISE_MAC>;
+            then-layer = <ADJUST>;
+        };
+        adjust_win {
+            if-layers = <LOWER RAISE_WIN>;
+            then-layer = <ADJUST>;
+        };
+        adjust_game {
+            if-layers = <GAME_LOWER RAISE_WIN>;
+            then-layer = <ADJUST>;
+        };
+    };
+
+    keymap {
+        compatible = "zmk,keymap";
+
+        mac_layer {
+            display-name = "MAC";
+            bindings = <
+    &kp ESC   &kp Q    &kp W     &kp E     &kp R     &kp T                                                    &kp Y     &kp U     &kp I     &kp O     &kp P     &yen_mac
+    &kp TAB   &kp A    &kp S     &kp D     &kp F     &kp G     &kp LBKT                             &kp RBKT  &kp H     &kp J     &kp K     &kp L     &kp SEMI  &kp SQT
+    &kp LSHFT &kp Z    &kp X     &kp C     &kp V     &kp B     &kp CAPS                   &kp LG(LA(ESC))  &kp N     &kp M     &kp COMMA &kp DOT   &kp FSLH  &kp RSHFT
+    &kp LGUI  &kp LALT &kp LCTRL &kp LANG2 &mo LOWER &kp SPACE &kp DEL                            &kp BSPC  &kp RET   &mo RAISE_MAC &kp LANG1 &kp RGUI &kp RALT &kp RCTRL
+            >;
+        };
+
+        // Windows：Cmd → Ctrl、Opt → Alt、Ctrl → Win に置き換え。英数・かなは Alt + `（IME の切り替え。Corne と同じ）
+        win_layer {
+            display-name = "WIN";
+            bindings = <
+    &trans     &trans   &trans    &trans        &trans    &trans                                                &trans    &trans    &trans    &trans    &trans    &kp BSLH
+    &trans     &trans   &trans    &trans        &trans    &trans    &trans                              &trans  &trans    &trans    &trans    &trans    &trans    &trans
+    &trans     &trans   &trans    &trans        &trans    &trans    &trans                  &kp LC(LS(ESC))  &trans    &trans    &trans    &trans    &trans    &trans
+    &kp LCTRL  &kp LALT &kp LGUI  &kp LA(GRAVE) &trans    &trans    &trans                              &trans  &trans    &mo RAISE_WIN &kp LA(GRAVE) &kp RCTRL &kp RALT &kp RGUI
+            >;
+        };
+
+        // ゲーム：Windows キーと IME の切り替えを外す。Lower は GAME_LOWER（左手で数字）
+        game_layer {
+            display-name = "GAME";
+            bindings = <
+    &trans     &trans   &trans    &trans        &trans    &trans                                                &trans    &trans    &trans    &trans    &trans    &kp BSLH
+    &trans     &trans   &trans    &trans        &trans    &trans    &trans                              &trans  &trans    &trans    &trans    &trans    &trans    &trans
+    &trans     &trans   &trans    &trans        &trans    &trans    &none                                &none   &trans    &trans    &trans    &trans    &trans    &trans
+    &kp LCTRL  &kp LALT &none     &none         &mo GAME_LOWER &trans &trans                            &trans  &trans    &mo RAISE_WIN &none &kp RCTRL &kp RALT &none
+            >;
+        };
+
+        // 記号・F キー・矢印（ErgoDash mini の Lower）。「-」「=」は B の右の N・M の位置（XIAO の場所に「-」「=」がないため）
+        lower_layer {
+            display-name = "LOWER";
+            bindings = <
+    &kp ESC   &kp EXCL &kp AT    &kp HASH  &kp DLLR  &kp PRCNT                                             &kp CARET &kp AMPS  &kp STAR  &kp LPAR  &kp RPAR  &kp PIPE
+    &kp TILDE &kp F1   &kp F2    &kp F3    &kp F4    &kp F5    &kp LBRC                            &kp RBRC  &kp LEFT  &kp DOWN  &kp UP    &kp RIGHT &kp COLON &kp DQT
+    &kp LSHFT &kp F6   &kp F7    &kp F8    &kp F9    &kp F10   &kp SPACE                           &kp RET   &kp MINUS &kp EQUAL &kp LT    &kp GT    &kp QMARK &kp RSHFT
+    &trans    &kp F11  &kp F12   &trans    &trans    &trans    &trans                              &trans    &trans    &trans    &kp HOME  &kp PG_UP &kp PG_DN &kp END
+            >;
+        };
+
+        // 数字・ショートカット（ErgoDash mini の Raise、Mac 用）
+        raise_mac_layer {
+            display-name = "RAISE";
+            bindings = <
+    &kp ESC     &kp N1      &kp N2     &kp N3     &kp N4     &kp N5                                         &kp N6    &kp N7    &kp N8    &kp N9    &kp N0    &kp BSLH
+    &kp LC(UP)  &kp LG(A)   &kp LG(S)  &kp F11    &kp LG(F)  &kp LG(G)  &kp LG(R)                      &kp RBRC  &kp LEFT  &kp DOWN  &kp UP    &kp RIGHT &kp COLON &kp DQT
+    &kp LSHFT   &kp LG(Z)   &kp LG(X)  &kp LG(C)  &kp LG(V)  &kp LG(LS(Z)) &kp SPACE                   &kp RET   &kp MINUS &kp EQUAL &kp LT    &kp GT    &kp FSLH  &kp RSHFT
+    &trans      &kp LC(LS(TAB)) &kp LC(TAB) &trans &trans    &trans     &trans                         &trans    &trans    &trans    &kp HOME  &kp PG_UP &kp PG_DN &kp END
+            >;
+        };
+
+        // 数字・ショートカット（Windows 用）。Cmd の代わりに Ctrl
+        raise_win_layer {
+            display-name = "RAISE W";
+            bindings = <
+    &kp ESC     &kp N1      &kp N2     &kp N3     &kp N4     &kp N5                                         &kp N6    &kp N7    &kp N8    &kp N9    &kp N0    &kp BSLH
+    &kp LG(TAB) &kp LC(A)   &kp LC(S)  &kp LG(D)  &kp LC(F)  &kp F3     &kp F5                         &kp RBRC  &kp LEFT  &kp DOWN  &kp UP    &kp RIGHT &kp COLON &kp DQT
+    &kp LSHFT   &kp LC(Z)   &kp LC(X)  &kp LC(C)  &kp LC(V)  &kp LC(Y)  &kp SPACE                      &kp RET   &kp MINUS &kp EQUAL &kp LT    &kp GT    &kp FSLH  &kp RSHFT
+    &trans      &kp LC(LS(TAB)) &kp LC(TAB) &trans &trans    &trans     &trans                         &trans    &trans    &trans    &kp HOME  &kp PG_UP &kp PG_DN &kp END
+            >;
+        };
+
+        // ゲーム用の Lower（Corne の GAME_LOWER）。左手だけで数字と F キー
+        game_lower_layer {
+            display-name = "G LOWER";
+            bindings = <
+    &kp ESC   &kp N1   &kp N2    &kp N3    &kp N4    &kp N5                                              &kp N6    &kp N7    &kp N8    &kp N9    &kp N0    &kp BSLH
+    &kp F1    &kp N6   &kp N7    &kp N8    &kp N9    &kp N0    &none                               &none     &kp LEFT  &kp DOWN  &kp UP    &kp RIGHT &kp LC(LS(TAB)) &kp LC(TAB)
+    &kp F7    &kp F8   &kp F9    &kp F10   &kp F11   &kp F12   &none                               &none     &kp HOME  &kp END   &kp PG_UP &kp PG_DN &kp DEL   &none
+    &trans    &trans   &trans    &trans    &trans    &trans    &trans                              &trans    &trans    &trans    &trans    &trans    &trans    &trans
+            >;
+        };
+
+        // Lower + Raise。土台の切り替え、Bluetooth の接続先、USB / Bluetooth、書き込みモード
+        //   Esc = MAC、Q = WIN、W = GAME
+        //   A〜G = 接続先 1〜5、Tab = 今の接続先の登録を消す
+        //   Z = USB、X = Bluetooth、C = USB と Bluetooth を切り替え
+        //   R・U = 再起動、T・Y = 書き込みモード（押した側の XIAO だけ）
+        adjust_layer {
+            display-name = "ADJUST";
+            bindings = <
+    &to MAC        &to WIN        &to GAME       &none          &sys_reset     &bootloader                                   &bootloader &sys_reset &none &none &none &none
+    &bt BT_CLR     &bt BT_SEL 0   &bt BT_SEL 1   &bt BT_SEL 2   &bt BT_SEL 3   &bt BT_SEL 4   &none                   &none  &none   &none      &none &none &none &none
+    &none          &out OUT_USB   &out OUT_BLE   &out OUT_TOG   &none          &none          &none                   &none  &none   &none      &none &none &none &none
+    &trans         &trans         &trans         &trans         &trans         &trans         &trans                  &trans &trans  &trans     &trans &trans &trans &trans
+            >;
+        };
+    };
+};

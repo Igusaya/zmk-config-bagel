@@ -1,0 +1,7 @@
+# scripts/zmk.mjs が作ったファイル
+
+config SHIELD_BAGEL_LEFT
+    def_bool $(shields_list_contains,bagel_left)
+
+config SHIELD_BAGEL_RIGHT
+    def_bool $(shields_list_contains,bagel_right)

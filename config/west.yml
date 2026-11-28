@@ -1,0 +1,13 @@
+# ZMK の版。main の 2026-11-14 のコミットに固定する（XIAO nRF52840 の電池残量の読み取りが入っている版）。
+# 上げるときは revision を新しいコミットに替え、.github/workflows/build.yml の @ の後ろも同じにする。
+manifest:
+  remotes:
+    - name: zmkfirmware
+      url-base: https://github.com/zmkfirmware
+  projects:
+    - name: zmk
+      remote: zmkfirmware
+      revision: 4de313367288aad5aeaa1243890e40dc813f7008
+      import: app/west.yml
+  self:
+    path: config

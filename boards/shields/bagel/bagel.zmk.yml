@@ -1,0 +1,10 @@
+file_format: "1"
+id: bagel
+name: bagel
+type: shield
+requires: [seeed_xiao]
+features:
+  - keys
+siblings:
+  - bagel_left
+  - bagel_right
