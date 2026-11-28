@@ -10,6 +10,6 @@
 
 1. Actions の最新の実行から `firmware` をダウンロードして解凍する
 2. XIAO を USB で PC につなぎ、リセットボタンを 2 回すばやく押す（または ADJUST の T / Y）。`XIAO-SENSE` などのドライブが出る
-3. 左手には `bagel_left-xiao_ble_zmk-zmk.uf2`、右手には `bagel_right-...uf2` をドライブにコピーする
+3. 左手には `bagel_left-xiao_ble__zmk-zmk.uf2`、右手には `bagel_right-xiao_ble__zmk-zmk.uf2` をドライブにコピーする
 
-左右がつながらないときは、両方に `settings_reset-...uf2` を書き込んでから、もう一度それぞれのファームを書き込む。
+左右がつながらないときは、両方に `settings_reset-xiao_ble__zmk-zmk.uf2` を書き込んでから、もう一度それぞれのファームを書き込む。
