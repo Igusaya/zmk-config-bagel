@@ -9,7 +9,8 @@
  * 切り替え：Lower と Raise を同時に押すと ADJUST。ADJUST の Esc = MAC、Q = WIN、W = GAME。
  *   ZMK は電源を切ると MAC に戻る（土台のレイヤーを覚えておく仕組みがない）。
  *
- * 前提：Mac も Windows も、キーボードの種類は US（ANSI）配列。
+ * 前提：Mac も Windows も、キーボードの種類は US（ANSI）配列（Windows は「英語キーボード（101/102 キー）」）。
+ *       Windows の IME は Microsoft IME（英数＝LANG2 で IME オフ、かな＝LANG1 で IME オン）。
  *
  * キーの並び（左手 | 右手。右手は内側から外側へ）
  *   Esc   Q   W   E   R   T            |          Y   U   I   O   P   ¥
@@ -74,14 +75,16 @@
             >;
         };
 
-        // Windows：Cmd → Ctrl、Opt → Alt、Ctrl → Win に置き換え。英数・かなは Alt + `（IME の切り替え。Corne と同じ）
+        // Windows：Cmd → Ctrl、Opt → Alt、Ctrl → Win に置き換え。
+        // 英数・かなは Mac と同じ LANG2・LANG1（&trans）。Microsoft IME は LANG1 で IME オン、LANG2 で IME オフになる
+        // （Microsoft の仕様。Windows のキーボードの種類が英語でも日本語でも同じ）
         win_layer {
             display-name = "WIN";
             bindings = <
     &trans     &trans   &trans    &trans        &trans    &trans                                                &trans    &trans    &trans    &trans    &trans    &kp BSLH
     &trans     &trans   &trans    &trans        &trans    &trans    &trans                              &trans  &trans    &trans    &trans    &trans    &trans    &trans
     &trans     &trans   &trans    &trans        &trans    &trans    &trans                  &kp LC(LS(ESC))  &trans    &trans    &trans    &trans    &trans    &trans
-    &kp LCTRL  &kp LALT &kp LGUI  &kp LA(GRAVE) &trans    &trans    &trans                              &trans  &trans    &mo RAISE_WIN &kp LA(GRAVE) &kp RCTRL &kp RALT &kp RGUI
+    &kp LCTRL  &kp LALT &kp LGUI  &trans        &trans    &trans    &trans                              &trans  &trans    &mo RAISE_WIN &trans &kp RCTRL &kp RALT &kp RGUI
             >;
         };
 
