@@ -6,8 +6,15 @@
  *   WIN・GAME  Corne（../qmk_firmware/keyboards/crkbd/keymaps/igusaya）の QWERTY・GAME を bagel の並びに置き換えたもの
  *   LOWER・RAISE・GAME_LOWER も同じく ErgoDash mini と Corne から
  *
- * 切り替え：Lower と Raise を同時に押すと ADJUST。ADJUST の Esc = MAC、Q = WIN、W = GAME。
- *   ZMK は電源を切ると MAC に戻る（土台のレイヤーを覚えておく仕組みがない）。
+ * 切り替え：Lower と Raise を同時に押すと ADJUST。
+ *   PC（Bluetooth の接続先）を選ぶと、モード（土台のレイヤー）もその PC に合わせて切り替わる（下の bagel_indicator）。
+ *     ADJUST の A = Win（WIN）、S = Mac1・プライベート（MAC1）、D = Mac2・参画先（MAC2）
+ *   GAME は ADJUST の W で入る・出る（Win で使う）。PC を切り替えると GAME から出る。
+ *   電源を入れると、覚えている接続先の PC のモードになる。
+ *   MAC1 と MAC2 は中身が同じ（MAC2 はすべて &trans で、下の MAC1 がそのまま効く）。LED の色を分けるためだけに分けている。
+ *
+ * LED（左手の XIAO）の色：MAC1 = 緑、MAC2 = 白、WIN = 青、GAME = 赤。どこにもつながっていないと点滅する。
+ *   明るさは boards/shields/bagel_indicator/Kconfig.defconfig の BAGEL_INDICATOR_BRIGHTNESS（%）。
  *
  * 前提：Mac も Windows も、キーボードの種類は US（ANSI）配列（Windows は「英語キーボード（101/102 キー）」）。
  *       Windows の IME は Microsoft IME（英数＝LANG2 で IME オフ、かな＝LANG1 で IME オン）。
@@ -25,14 +32,21 @@
 #include <dt-bindings/zmk/bt.h>
 #include <dt-bindings/zmk/outputs.h>
 
-#define MAC        0
-#define WIN        1
-#define GAME       2
-#define LOWER      3
-#define RAISE_MAC  4
-#define RAISE_WIN  5
-#define GAME_LOWER 6
-#define ADJUST     7
+#define MAC1       0
+#define MAC2       1
+#define WIN        2
+#define GAME       3
+#define LOWER      4
+#define RAISE_MAC  5
+#define RAISE_WIN  6
+#define GAME_LOWER 7
+#define ADJUST     8
+
+// LED の色（1 = 赤、2 = 緑、4 = 青 の足し算）
+#define COLOR_RED   1
+#define COLOR_GREEN 2
+#define COLOR_BLUE  4
+#define COLOR_WHITE 7
 
 / {
     behaviors {
@@ -62,16 +76,36 @@
         };
     };
 
+    // 接続先と土台のレイヤーのつながり、LED の色（zmk-config/src/bagel_indicator.c）
+    bagel_indicator {
+        compatible = "bagel,indicator";
+        // 接続先 0 = Win、1 = Mac1（プライベート）、2 = Mac2（参画先）。3・4 を選んでもモードは変えない
+        profile-layers = <WIN MAC1 MAC2>;
+        base-layers = <MAC1 MAC2 WIN GAME>;
+        base-colors = <COLOR_GREEN COLOR_WHITE COLOR_BLUE COLOR_RED>;
+    };
+
     keymap {
         compatible = "zmk,keymap";
 
         mac_layer {
-            display-name = "MAC";
+            display-name = "MAC1";
             bindings = <
     &kp ESC   &kp Q    &kp W     &kp E     &kp R     &kp T                                                    &kp Y     &kp U     &kp I     &kp O     &kp P     &yen_mac
     &kp TAB   &kp A    &kp S     &kp D     &kp F     &kp G     &kp LBKT                             &kp RBKT  &kp H     &kp J     &kp K     &kp L     &kp SEMI  &kp SQT
     &kp LSHFT &kp Z    &kp X     &kp C     &kp V     &kp B     &kp CAPS                   &kp LG(LA(ESC))  &kp N     &kp M     &kp COMMA &kp DOT   &kp FSLH  &kp RSHFT
     &kp LGUI  &kp LALT &kp LCTRL &kp LANG2 &mo LOWER &kp SPACE &kp DEL                            &kp BSPC  &kp RET   &mo RAISE_MAC &kp LANG1 &kp RGUI &kp RALT &kp RCTRL
+            >;
+        };
+
+        // Mac2（参画先）。中身は MAC1 と同じ（すべて &trans）。LED の色を分けるためのレイヤー
+        mac2_layer {
+            display-name = "MAC2";
+            bindings = <
+    &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans
+    &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans
+    &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans
+    &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans
             >;
         };
 
@@ -89,6 +123,7 @@
         };
 
         // ゲーム：Windows キーと IME の切り替えを外す。Lower は GAME_LOWER（左手で数字）
+        // ADJUST の W で WIN の上に重ねる（&tog）。&trans の所は WIN（とその下の MAC1）が効く
         game_layer {
             display-name = "GAME";
             bindings = <
@@ -143,15 +178,15 @@
             >;
         };
 
-        // Lower + Raise。土台の切り替え、Bluetooth の接続先、USB / Bluetooth、書き込みモード
-        //   Esc = MAC、Q = WIN、W = GAME
-        //   A〜G = 接続先 1〜5、Tab = 今の接続先の登録を消す
+        // Lower + Raise。GAME、Bluetooth の接続先、USB / Bluetooth、書き込みモード
+        //   W = GAME に入る・出る（モードは PC を選ぶと切り替わるので、MAC・WIN を選ぶキーはない）
+        //   A = Win、S = Mac1、D = Mac2（接続先 0〜2）、F・G = 接続先 3・4（予備）、Tab = 今の接続先の登録を消す
         //   Z = USB、X = Bluetooth、C = USB と Bluetooth を切り替え
         //   R・U = 再起動、T・Y = 書き込みモード（押した側の XIAO だけ）
         adjust_layer {
             display-name = "ADJUST";
             bindings = <
-    &to MAC        &to WIN        &to GAME       &none          &sys_reset     &bootloader                                   &bootloader &sys_reset &none &none &none &none
+    &none          &none          &tog GAME      &none          &sys_reset     &bootloader                                   &bootloader &sys_reset &none &none &none &none
     &bt BT_CLR     &bt BT_SEL 0   &bt BT_SEL 1   &bt BT_SEL 2   &bt BT_SEL 3   &bt BT_SEL 4   &none                   &none  &none   &none      &none &none &none &none
     &none          &out OUT_USB   &out OUT_BLE   &out OUT_TOG   &none          &none          &none                   &none  &none   &none      &none &none &none &none
     &trans         &trans         &trans         &trans         &trans         &trans         &trans                  &trans &trans  &trans     &trans &trans &trans &trans

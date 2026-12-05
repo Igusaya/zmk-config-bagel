@@ -1,0 +1,49 @@
+/*
+ * XIAO nRF52840 の 3 色 LED（赤 P0.26、緑 P0.30、青 P0.06。どれも LOW で点く）を PWM で動かし、明るさを下げられるようにする。
+ * XIAO の基板の定義では、この 3 つは点ける・消すだけの gpio-leds で、pwm0 は充電の LED（P0.17）が使っている。
+ * ここでは空いている pwm1 を使う。LOW で点く LED なので、XIAO の基板の定義（P0.17）と同じく
+ * nordic,invert と PWM_POLARITY_INVERTED の組み合わせにする。
+ */
+
+&pinctrl {
+    bagel_pwm1_default: bagel_pwm1_default {
+        group1 {
+            psels = <NRF_PSEL(PWM_OUT0, 0, 26)>,
+                    <NRF_PSEL(PWM_OUT1, 0, 30)>,
+                    <NRF_PSEL(PWM_OUT2, 0, 6)>;
+            nordic,invert;
+        };
+    };
+
+    bagel_pwm1_sleep: bagel_pwm1_sleep {
+        group1 {
+            psels = <NRF_PSEL(PWM_OUT0, 0, 26)>,
+                    <NRF_PSEL(PWM_OUT1, 0, 30)>,
+                    <NRF_PSEL(PWM_OUT2, 0, 6)>;
+            low-power-enable;
+        };
+    };
+};
+
+&pwm1 {
+    status = "okay";
+    pinctrl-0 = <&bagel_pwm1_default>;
+    pinctrl-1 = <&bagel_pwm1_sleep>;
+    pinctrl-names = "default", "sleep";
+};
+
+/ {
+    /* 子の順番（赤・緑・青）が src/bagel_indicator.c の色のビット（1・2・4）に対応する */
+    bagel_leds: bagel_leds {
+        compatible = "pwm-leds";
+        bagel_led_red: bagel_led_red {
+            pwms = <&pwm1 0 PWM_MSEC(1) PWM_POLARITY_INVERTED>;
+        };
+        bagel_led_green: bagel_led_green {
+            pwms = <&pwm1 1 PWM_MSEC(1) PWM_POLARITY_INVERTED>;
+        };
+        bagel_led_blue: bagel_led_blue {
+            pwms = <&pwm1 2 PWM_MSEC(1) PWM_POLARITY_INVERTED>;
+        };
+    };
+};

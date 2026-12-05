@@ -1,0 +1,14 @@
+if SHIELD_BAGEL_INDICATOR
+
+config BAGEL_INDICATOR
+    default y
+
+# LED の明るさ（%）。眩しければ下げる、見えなければ上げる
+config BAGEL_INDICATOR_BRIGHTNESS
+    default 5
+
+# しばらくキーを押さないと LED を消す（電池が持たないときは y にする）
+config BAGEL_INDICATOR_OFF_WHEN_IDLE
+    default n
+
+endif

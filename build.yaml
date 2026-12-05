@@ -1,11 +1,12 @@
 # GitHub Actions でビルドするファームウェアの一覧
-#   bagel_left   左手（PC とつながる側）
+#   bagel_left   左手（PC とつながる側）。bagel_indicator で XIAO の LED に接続先とモードを出す
 #   bagel_right  右手
 #   settings_reset  Bluetooth の登録などを全部消すためのファーム（つながらなくなったとき用）
 ---
 include:
   - board: xiao_ble//zmk
-    shield: bagel_left
+    shield: bagel_left bagel_indicator
+    artifact-name: bagel_left-xiao_ble__zmk-zmk
   - board: xiao_ble//zmk
     shield: bagel_right
   - board: xiao_ble//zmk

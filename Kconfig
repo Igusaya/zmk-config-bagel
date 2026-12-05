@@ -1,0 +1,26 @@
+config BAGEL_INDICATOR
+    bool "bagel: show the BLE profile and base layer with the XIAO RGB LED"
+    # XIAO の LED で接続先（PC）とモードを出す（src/bagel_indicator.c）
+    depends on ZMK_BLE && (!ZMK_SPLIT || ZMK_SPLIT_ROLE_CENTRAL)
+    select LED
+    select PWM
+
+if BAGEL_INDICATOR
+
+config BAGEL_INDICATOR_BRIGHTNESS
+    int "LED brightness (percent)"
+    # LED の明るさ（%）。眩しければ下げる
+    range 1 100
+    default 5
+
+config BAGEL_INDICATOR_OFF_WHEN_IDLE
+    bool "Turn the LED off when idle"
+    # しばらくキーを押さないと LED を消す（電池が持たないとき用）
+    default n
+
+config BAGEL_INDICATOR_BLINK_MS
+    int "Blink interval while not connected (ms)"
+    # つながっていないときの点滅の間隔（ミリ秒）
+    default 500
+
+endif

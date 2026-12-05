@@ -1,3 +1,10 @@
+# この zmk-config 自体を Zephyr のモジュールとして読み込ませる（GitHub Actions のビルドが zephyr/module.yml を見て読み込む）
+#   board_root  boards/shields/（bagel_left・bagel_right・bagel_indicator）
+#   dts_root    dts/bindings/（bagel,indicator）
+#   cmake・kconfig  src/bagel_indicator.c（XIAO の LED で接続先とモードを出す）
 build:
+  cmake: .
+  kconfig: Kconfig
   settings:
     board_root: .
+    dts_root: .

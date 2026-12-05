@@ -1,0 +1,3 @@
+# XIAO の LED で接続先とモードを出す（左手だけ。build.yaml で bagel_left と一緒に指定する）
+config SHIELD_BAGEL_INDICATOR
+    def_bool $(shields_list_contains,bagel_indicator)
