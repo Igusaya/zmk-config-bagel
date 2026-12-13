@@ -151,6 +151,7 @@
         };
 
         // 数字・ショートカット（Windows 用）。Mac の Cmd の代わりに Ctrl
+        // 右手の一番下の段：行頭・単語左・単語右・行末（Home・Ctrl+←・Ctrl+→・End。Mac の Raise と同じ場所）
         /* 図（npm run keymap-diagram で作る。手で直さない）
          * WIN RAISE（修飾キーは Windows の呼び方）
          * .-------+-------+-------+-------+-------+-------+-------.   .-------+-------+-------+-------+-------+-------+-------.
@@ -160,10 +161,12 @@
          * |-------+-------+-------+-------+-------+-------+-------|   |-------+-------+-------+-------+-------+-------+-------|
          * | Shift |Ctrl+Z |Ctrl+X |Ctrl+C |Ctrl+V |Ctrl+Y | Space |   | Enter |   -   |   =   |   <   |   >   |   /   | Shift |
          * |-------+-------+-------+-------+-------+-------+-------|   |-------+-------+-------+-------+-------+-------+-------|
-         * |       |PrevTab|NextTab|       |       |       |       |   |       |       |       | Home  | PgUp  | PgDn  |  End  |
+         * |       |PrevTab|NextTab|       |       |       |       |   |       |       |       | Home  |単語左 |単語右 |  End  |
          * '-------+-------+-------+-------+-------+-------+-------'   '-------+-------+-------+-------+-------+-------+-------'
          * PrevTab = Ctrl+Sft+Tab
          * NextTab = Ctrl+Tab
+         * 単語左 = Ctrl+Left
+         * 単語右 = Ctrl+Right
          */
         win_raise_layer {
             display-name = "WIN RAISE";
@@ -171,7 +174,7 @@
     &kp ESC     &kp N1      &kp N2     &kp N3     &kp N4     &kp N5                                         &kp N6    &kp N7    &kp N8    &kp N9    &kp N0    &kp BSLH
     &kp LG(TAB) &kp LC(A)   &kp LC(S)  &kp LG(D)  &kp LC(F)  &kp F3     &kp F5                         &kp RBRC  &kp LEFT  &kp DOWN  &kp UP    &kp RIGHT &kp COLON &kp DQT
     &kp LSHFT   &kp LC(Z)   &kp LC(X)  &kp LC(C)  &kp LC(V)  &kp LC(Y)  &kp SPACE                      &kp RET   &kp MINUS &kp EQUAL &kp LT    &kp GT    &kp FSLH  &kp RSHFT
-    &trans      &kp LC(LS(TAB)) &kp LC(TAB) &trans &trans    &trans     &trans                         &trans    &trans    &trans    &kp HOME  &kp PG_UP &kp PG_DN &kp END
+    &trans      &kp LC(LS(TAB)) &kp LC(TAB) &trans &trans    &trans     &trans                         &trans    &trans    &trans    &kp HOME  &kp LC(LEFT) &kp LC(RIGHT) &kp END
             >;
         };
 
@@ -236,10 +239,12 @@
          * |-------+-------+-------+-------+-------+-------+-------|   |-------+-------+-------+-------+-------+-------+-------|
          * | Shift |Ctrl+Z |Ctrl+X |Ctrl+C |Ctrl+V |Ctrl+Y | Space |   | Enter |   -   |   =   |   <   |   >   |   /   | Shift |
          * |-------+-------+-------+-------+-------+-------+-------|   |-------+-------+-------+-------+-------+-------+-------|
-         * |       |PrevTab|NextTab|       |       |       |       |   |       |       |       | Home  | PgUp  | PgDn  |  End  |
+         * |       |PrevTab|NextTab|       |       |       |       |   |       |       |       | Home  |単語左 |単語右 |  End  |
          * '-------+-------+-------+-------+-------+-------+-------'   '-------+-------+-------+-------+-------+-------+-------'
          * PrevTab = Ctrl+Sft+Tab
          * NextTab = Ctrl+Tab
+         * 単語左 = Ctrl+Left
+         * 単語右 = Ctrl+Right
          */
         game_raise_layer {
             display-name = "GAME RAISE";
@@ -247,7 +252,7 @@
     &kp ESC     &kp N1      &kp N2     &kp N3     &kp N4     &kp N5                                         &kp N6    &kp N7    &kp N8    &kp N9    &kp N0    &kp BSLH
     &kp LG(TAB) &kp LC(A)   &kp LC(S)  &kp LG(D)  &kp LC(F)  &kp F3     &kp F5                         &kp RBRC  &kp LEFT  &kp DOWN  &kp UP    &kp RIGHT &kp COLON &kp DQT
     &kp LSHFT   &kp LC(Z)   &kp LC(X)  &kp LC(C)  &kp LC(V)  &kp LC(Y)  &kp SPACE                      &kp RET   &kp MINUS &kp EQUAL &kp LT    &kp GT    &kp FSLH  &kp RSHFT
-    &trans      &kp LC(LS(TAB)) &kp LC(TAB) &trans &trans    &trans     &trans                         &trans    &trans    &trans    &kp HOME  &kp PG_UP &kp PG_DN &kp END
+    &trans      &kp LC(LS(TAB)) &kp LC(TAB) &trans &trans    &trans     &trans                         &trans    &trans    &trans    &kp HOME  &kp LC(LEFT) &kp LC(RIGHT) &kp END
             >;
         };
 
