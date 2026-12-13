@@ -1,6 +1,7 @@
 description: |
   bagel の接続先（Bluetooth のプロファイル）とモード（土台のレイヤー）を XIAO の LED の色で出す。
   キーマップ（config/bagel.keymap）に置く。中身は src/bagel_indicator.c。
+  色は 1 = 赤、2 = 緑、4 = 青 の足し算（3 = 黄、5 = 紫、6 = 水色、7 = 白）。
 
 compatible: "bagel,indicator"
 
@@ -10,12 +11,19 @@ properties:
     required: true
     description: 接続先 0, 1, 2 ... を選んだときに切り替える土台のレイヤー。ここにない接続先ではレイヤーを変えない
 
-  base-layers:
+  profile-colors:
     type: array
     required: true
-    description: 色を付ける土台のレイヤー。Lower・Raise など、ここにないレイヤーは色に影響しない
+    description: 接続先 0, 1, 2 ... の色。ここにない接続先は白
 
-  base-colors:
+  overlay-layers:
     type: array
     required: true
-    description: base-layers と同じ順の色。1 = 赤、2 = 緑、4 = 青 の足し算（3 = 黄、5 = 紫、6 = 水色、7 = 白）
+    description: |
+      有効な間は、接続先の色の代わりに overlay-colors の色にするレイヤー（GAME など）。
+      今の接続先の土台のレイヤーより上（番号が大きい）のときだけ。複数あれば番号の大きいもの
+
+  overlay-colors:
+    type: array
+    required: true
+    description: overlay-layers と同じ順の色

@@ -4,7 +4,8 @@
  *   - 接続先（Bluetooth のプロファイル）が変わったら、その PC の土台のレイヤーに切り替える（profile-layers）。
  *     電源を入れたときも、覚えている接続先に合わせて切り替える（ZMK は電源を入れると最初のレイヤーに戻るため）。
  *     同じ接続先のまま「つながった・切れた」だけのときは切り替えない（GAME のまま使えるように）。
- *   - LED は、有効な土台のレイヤーのうち一番上のものの色で点ける（base-layers・base-colors）。
+ *   - LED は、接続先の色で点ける（profile-colors）。GAME など overlay-layers のレイヤーが有効で、
+ *     今の接続先の土台より上にあるときは、その色にする（overlay-colors）。
  *     Lower・Raise などを押している間も色は変えない。
  *   - どこにもつながっていないときは点滅する。
  *   - 明るさは PWM で下げる（CONFIG_BAGEL_INDICATOR_BRIGHTNESS、%）。
@@ -40,10 +41,13 @@ BUILD_ASSERT(DT_NODE_EXISTS(DT_NODELABEL(bagel_leds)),
 #define IND_NODE DT_COMPAT_GET_ANY_STATUS_OKAY(bagel_indicator)
 
 static const uint8_t profile_layers[] = DT_PROP(IND_NODE, profile_layers);
-static const uint8_t base_layers[] = DT_PROP(IND_NODE, base_layers);
-static const uint8_t base_colors[] = DT_PROP(IND_NODE, base_colors);
-BUILD_ASSERT(ARRAY_SIZE(base_layers) == ARRAY_SIZE(base_colors),
-             "base-layers と base-colors の数が合わない");
+static const uint8_t profile_colors[] = DT_PROP(IND_NODE, profile_colors);
+static const uint8_t overlay_layers[] = DT_PROP(IND_NODE, overlay_layers);
+static const uint8_t overlay_colors[] = DT_PROP(IND_NODE, overlay_colors);
+BUILD_ASSERT(ARRAY_SIZE(overlay_layers) == ARRAY_SIZE(overlay_colors),
+             "overlay-layers と overlay-colors の数が合わない");
+
+#define COLOR_WHITE 7
 
 static const struct device *const leds = DEVICE_DT_GET(DT_NODELABEL(bagel_leds));
 
@@ -59,18 +63,20 @@ static void profile_work_handler(struct k_work *work);
 static K_WORK_DELAYABLE_DEFINE(update_work, update_work_handler);
 static K_WORK_DEFINE(profile_work, profile_work_handler);
 
-// 有効な土台のレイヤーのうち、番号が一番大きいものの色
+// 今の色：接続先の色。overlay-layers のレイヤーが接続先の土台より上で有効なら、その色
 static uint8_t current_color(void) {
+    int profile = zmk_ble_active_profile_index();
+    uint8_t color = profile < (int)ARRAY_SIZE(profile_colors) ? profile_colors[profile] : COLOR_WHITE;
+    int floor = profile < (int)ARRAY_SIZE(profile_layers) ? profile_layers[profile] : -1;
     int best = -1;
-    uint8_t color = 0;
-    for (size_t i = 0; i < ARRAY_SIZE(base_layers); i++) {
-        zmk_keymap_layer_id_t id = zmk_keymap_layer_index_to_id(base_layers[i]);
+    for (size_t i = 0; i < ARRAY_SIZE(overlay_layers); i++) {
+        zmk_keymap_layer_id_t id = zmk_keymap_layer_index_to_id(overlay_layers[i]);
         if (id == ZMK_KEYMAP_LAYER_ID_INVAL || !zmk_keymap_layer_active(id)) {
             continue;
         }
-        if ((int)base_layers[i] > best) {
-            best = base_layers[i];
-            color = base_colors[i];
+        if ((int)overlay_layers[i] > floor && (int)overlay_layers[i] > best) {
+            best = overlay_layers[i];
+            color = overlay_colors[i];
         }
     }
     return color;

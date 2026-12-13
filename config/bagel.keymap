@@ -4,27 +4,28 @@
  * 元にしたもの：
  *   MAC        ErgoDash mini（../qmk_firmware/keyboards/ergodash/mini/keymaps/igusaya）のベース
  *   WIN・GAME  Corne（../qmk_firmware/keyboards/crkbd/keymaps/igusaya）の QWERTY・GAME を bagel の並びに置き換えたもの
- *   LOWER・RAISE・GAME_LOWER も同じく ErgoDash mini と Corne から
+ *   それぞれの Lower・Raise も同じく ErgoDash mini と Corne から
+ *
+ * レイヤーは、モード（WIN・GAME・MAC）ごとに、土台 → Lower → Raise の順にまとめて書く。最後に共通の ADJUST。
+ *   ZMK では、ファイルの中の順番がそのまま優先順位（下に書いたものほど優先）。
+ *   WIN は 0 番（ZMK の決まりで、いつも有効で、消せない一番下のレイヤー）なので、全部のキーを書く。
+ *   GAME は WIN の上に重ねる（&trans の所は WIN が効く）。MAC は WIN の上にあり、全部のキーを書くので WIN は効かない。
+ *   それぞれの Lower・Raise は、そのモードの土台より下（後ろ）に書く。
  *
  * 切り替え：Lower と Raise を同時に押すと ADJUST。
  *   PC（Bluetooth の接続先）を選ぶと、モード（土台のレイヤー）もその PC に合わせて切り替わる（下の bagel_indicator）。
- *     ADJUST の A = Win（WIN）、S = Mac1・プライベート（MAC1）、D = Mac2・参画先（MAC2）
- *   GAME は ADJUST の W で入る・出る（Win で使う）。PC を切り替えると GAME から出る。
- *   電源を入れると、覚えている接続先の PC のモードになる。
- *   MAC1 と MAC2 は中身が同じ（MAC2 はすべて &trans で、下の MAC1 がそのまま効く）。LED の色を分けるためだけに分けている。
+ *     ADJUST の A = Windows（WIN）、S = プライベートの Mac（MAC）、D = 参画先の Mac（MAC）
+ *   GAME は ADJUST の W で入る・出る（Windows で使う。Mac で入っても MAC が上にあるので何も変わらない）。
+ *   PC を切り替えると GAME から出る。電源を入れると、覚えている接続先の PC のモードになる。
  *
- * LED（左手の XIAO）の色：MAC1 = 緑、MAC2 = 白、WIN = 青、GAME = 赤。どこにもつながっていないと点滅する。
+ * LED（左手の XIAO）の色：接続先ごとに Windows = 青、プライベートの Mac = 緑、参画先の Mac = 赤。
+ *   Windows で GAME に入っている間は 青＋赤。どこにもつながっていないと点滅する。
  *   明るさは boards/shields/bagel_indicator/Kconfig.defconfig の BAGEL_INDICATOR_BRIGHTNESS（%）。
  *
- * 前提：Mac も Windows も、キーボードの種類は US（ANSI）配列（Windows は「英語キーボード（101/102 キー）」）。
- *       Windows の IME は Microsoft IME（英数＝LANG2 で IME オフ、かな＝LANG1 で IME オン）。
- *
- * キーの並び（左手 | 右手。右手は内側から外側へ）
- *   Esc   Q   W   E   R   T            |          Y   U   I   O   P   ¥
- *   Tab   A   S   D   F   G   [        |      ]   H   J   K   L   ;   '
- *   Shift Z   X   C   V   B   Caps     |  FQuit   N   M   ,   .   /   Shift
- *   Cmd  Opt Ctrl 英数 Lower Space Del | Bksp Enter Raise かな Cmd Opt Ctrl
- *   （Caps・FQuit と下の段の Lower 〜 Bksp は親指ブロック）
+ * 前提：Mac は、キーボードの種類を ANSI（US）にする（2 台とも設定済み）。
+ *       Windows は日本語キーボードのまま（Corne を日本語配列の前提で使っているため）。
+ *       WIN の記号はまだ US 配列のキーコードなので、一部ずれる。日本語配列用に直す予定（bagel/usage.md）。
+ *       Windows の IME は Microsoft IME（英数＝LANG2 で IME オフ、かな＝LANG1 で IME オン）の前提。実機では未確認。
  */
 
 #include <behaviors.dtsi>
@@ -32,21 +33,22 @@
 #include <dt-bindings/zmk/bt.h>
 #include <dt-bindings/zmk/outputs.h>
 
-#define MAC1       0
-#define MAC2       1
-#define WIN        2
+#define WIN        0
+#define WIN_LOWER  1
+#define WIN_RAISE  2
 #define GAME       3
-#define LOWER      4
-#define RAISE_MAC  5
-#define RAISE_WIN  6
-#define GAME_LOWER 7
-#define ADJUST     8
+#define GAME_LOWER 4
+#define GAME_RAISE 5
+#define MAC        6
+#define MAC_LOWER  7
+#define MAC_RAISE  8
+#define ADJUST     9
 
 // LED の色（1 = 赤、2 = 緑、4 = 青 の足し算）
-#define COLOR_RED   1
-#define COLOR_GREEN 2
-#define COLOR_BLUE  4
-#define COLOR_WHITE 7
+#define COLOR_RED     1
+#define COLOR_GREEN   2
+#define COLOR_BLUE    4
+#define COLOR_MAGENTA 5
 
 / {
     behaviors {
@@ -59,19 +61,19 @@
         };
     };
 
-    // Lower と Raise を同時に押すと ADJUST
+    // Lower と Raise を同時に押すと ADJUST（モードごと）
     conditional_layers {
         compatible = "zmk,conditional-layers";
-        adjust_mac {
-            if-layers = <LOWER RAISE_MAC>;
-            then-layer = <ADJUST>;
-        };
         adjust_win {
-            if-layers = <LOWER RAISE_WIN>;
+            if-layers = <WIN_LOWER WIN_RAISE>;
             then-layer = <ADJUST>;
         };
         adjust_game {
-            if-layers = <GAME_LOWER RAISE_WIN>;
+            if-layers = <GAME_LOWER GAME_RAISE>;
+            then-layer = <ADJUST>;
+        };
+        adjust_mac {
+            if-layers = <MAC_LOWER MAC_RAISE>;
             then-layer = <ADJUST>;
         };
     };
@@ -79,10 +81,12 @@
     // 接続先と土台のレイヤーのつながり、LED の色（zmk-config/src/bagel_indicator.c）
     bagel_indicator {
         compatible = "bagel,indicator";
-        // 接続先 0 = Win、1 = Mac1（プライベート）、2 = Mac2（参画先）。3・4 を選んでもモードは変えない
-        profile-layers = <WIN MAC1 MAC2>;
-        base-layers = <MAC1 MAC2 WIN GAME>;
-        base-colors = <COLOR_GREEN COLOR_WHITE COLOR_BLUE COLOR_RED>;
+        // 接続先 0 = Windows、1 = プライベートの Mac、2 = 参画先の Mac。3・4 を選んでもモードは変えない
+        profile-layers = <WIN MAC MAC>;
+        profile-colors = <COLOR_BLUE COLOR_GREEN COLOR_RED>;
+        // GAME に入っている間は、接続先の色の代わりにこの色
+        overlay-layers = <GAME>;
+        overlay-colors = <COLOR_MAGENTA>;
     };
 
     /* 図（npm run keymap-diagram で作る。手で直さない）
@@ -94,107 +98,38 @@
     keymap {
         compatible = "zmk,keymap";
 
-        /* 図（npm run keymap-diagram で作る。手で直さない）
-         * MAC1
-         * .-------+-------+-------+-------+-------+-------+-------.   .-------+-------+-------+-------+-------+-------+-------.
-         * |  Esc  |   Q   |   W   |   E   |   R   |   T   |  ---  |   |  ---  |   Y   |   U   |   I   |   O   |   P   |   ¥   |
-         * |-------+-------+-------+-------+-------+-------+-------|   |-------+-------+-------+-------+-------+-------+-------|
-         * |  Tab  |   A   |   S   |   D   |   F   |   G   |   [   |   |   ]   |   H   |   J   |   K   |   L   |   ;   |   '   |
-         * |-------+-------+-------+-------+-------+-------+-------|   |-------+-------+-------+-------+-------+-------+-------|
-         * | Shift |   Z   |   X   |   C   |   V   |   B   | Caps  |   | FQuit |   N   |   M   |   ,   |   .   |   /   | Shift |
-         * |-------+-------+-------+-------+-------+-------+-------|   |-------+-------+-------+-------+-------+-------+-------|
-         * |  Cmd  |  Opt  | Ctrl  | 英数  | Lower | Space |  Del  |   | Bksp  | Enter | Raise | かな  |  Cmd  |  Opt  | Ctrl  |
-         * '-------+-------+-------+-------+-------+-------+-------'   '-------+-------+-------+-------+-------+-------+-------'
-         * ¥ = Opt+Y で ¥、Shift と一緒なら |
-         * FQuit = Cmd+Opt+Esc
-         */
-        mac_layer {
-            display-name = "MAC1";
-            bindings = <
-    &kp ESC   &kp Q    &kp W     &kp E     &kp R     &kp T                                                    &kp Y     &kp U     &kp I     &kp O     &kp P     &yen_mac
-    &kp TAB   &kp A    &kp S     &kp D     &kp F     &kp G     &kp LBKT                             &kp RBKT  &kp H     &kp J     &kp K     &kp L     &kp SEMI  &kp SQT
-    &kp LSHFT &kp Z    &kp X     &kp C     &kp V     &kp B     &kp CAPS                   &kp LG(LA(ESC))  &kp N     &kp M     &kp COMMA &kp DOT   &kp FSLH  &kp RSHFT
-    &kp LGUI  &kp LALT &kp LCTRL &kp LANG2 &mo LOWER &kp SPACE &kp DEL                            &kp BSPC  &kp RET   &mo RAISE_MAC &kp LANG1 &kp RGUI &kp RALT &kp RCTRL
-            >;
-        };
+        // ===== Windows =====
 
-        // Mac2（参画先）。中身は MAC1 と同じ（すべて &trans）。LED の色を分けるためのレイヤー
-        /* 図（npm run keymap-diagram で作る。手で直さない）
-         * MAC2
-         * .-------+-------+-------+-------+-------+-------+-------.   .-------+-------+-------+-------+-------+-------+-------.
-         * |       |       |       |       |       |       |  ---  |   |  ---  |       |       |       |       |       |       |
-         * |-------+-------+-------+-------+-------+-------+-------|   |-------+-------+-------+-------+-------+-------+-------|
-         * |       |       |       |       |       |       |       |   |       |       |       |       |       |       |       |
-         * |-------+-------+-------+-------+-------+-------+-------|   |-------+-------+-------+-------+-------+-------+-------|
-         * |       |       |       |       |       |       |       |   |       |       |       |       |       |       |       |
-         * |-------+-------+-------+-------+-------+-------+-------|   |-------+-------+-------+-------+-------+-------+-------|
-         * |       |       |       |       |       |       |       |   |       |       |       |       |       |       |       |
-         * '-------+-------+-------+-------+-------+-------+-------'   '-------+-------+-------+-------+-------+-------+-------'
-         */
-        mac2_layer {
-            display-name = "MAC2";
-            bindings = <
-    &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans
-    &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans
-    &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans
-    &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans
-            >;
-        };
-
-        // Windows：Cmd → Ctrl、Opt → Alt、Ctrl → Win に置き換え。
-        // 英数・かなは Mac と同じ LANG2・LANG1（&trans）。Microsoft IME は LANG1 で IME オン、LANG2 で IME オフになる
-        // （Microsoft の仕様。Windows のキーボードの種類が英語でも日本語でも同じ）
+        // Windows の土台。Mac の Cmd → Ctrl、Opt → Alt、Ctrl → Win に置き換え。
+        // 英数・かなは Mac と同じ LANG2・LANG1。Microsoft IME は LANG1 で IME オン、LANG2 で IME オフになる
         /* 図（npm run keymap-diagram で作る。手で直さない）
          * WIN（修飾キーは Windows の呼び方）
          * .-------+-------+-------+-------+-------+-------+-------.   .-------+-------+-------+-------+-------+-------+-------.
-         * |       |       |       |       |       |       |  ---  |   |  ---  |       |       |       |       |       |   \   |
+         * |  Esc  |   Q   |   W   |   E   |   R   |   T   |  ---  |   |  ---  |   Y   |   U   |   I   |   O   |   P   |   \   |
          * |-------+-------+-------+-------+-------+-------+-------|   |-------+-------+-------+-------+-------+-------+-------|
-         * |       |       |       |       |       |       |       |   |       |       |       |       |       |       |       |
+         * |  Tab  |   A   |   S   |   D   |   F   |   G   |   [   |   |   ]   |   H   |   J   |   K   |   L   |   ;   |   '   |
          * |-------+-------+-------+-------+-------+-------+-------|   |-------+-------+-------+-------+-------+-------+-------|
-         * |       |       |       |       |       |       |       |   |TaskMgr|       |       |       |       |       |       |
+         * | Shift |   Z   |   X   |   C   |   V   |   B   | Caps  |   |TaskMgr|   N   |   M   |   ,   |   .   |   /   | Shift |
          * |-------+-------+-------+-------+-------+-------+-------|   |-------+-------+-------+-------+-------+-------+-------|
-         * | Ctrl  |  Alt  |  Win  |       |       |       |       |   |       |       | Raise |       | Ctrl  |  Alt  |  Win  |
+         * | Ctrl  |  Alt  |  Win  | 英数  | Lower | Space |  Del  |   | Bksp  | Enter | Raise | かな  | Ctrl  |  Alt  |  Win  |
          * '-------+-------+-------+-------+-------+-------+-------'   '-------+-------+-------+-------+-------+-------+-------'
          * TaskMgr = Ctrl+Sft+Esc
+         * Lower・Raise = 押している間、そのモードの Lower・Raise
          */
         win_layer {
             display-name = "WIN";
             bindings = <
-    &trans     &trans   &trans    &trans        &trans    &trans                                                &trans    &trans    &trans    &trans    &trans    &kp BSLH
-    &trans     &trans   &trans    &trans        &trans    &trans    &trans                              &trans  &trans    &trans    &trans    &trans    &trans    &trans
-    &trans     &trans   &trans    &trans        &trans    &trans    &trans                  &kp LC(LS(ESC))  &trans    &trans    &trans    &trans    &trans    &trans
-    &kp LCTRL  &kp LALT &kp LGUI  &trans        &trans    &trans    &trans                              &trans  &trans    &mo RAISE_WIN &trans &kp RCTRL &kp RALT &kp RGUI
-            >;
-        };
-
-        // ゲーム：Windows キーと IME の切り替えを外す。Lower は GAME_LOWER（左手で数字）
-        // ADJUST の W で WIN の上に重ねる（&tog）。&trans の所は WIN（とその下の MAC1）が効く
-        /* 図（npm run keymap-diagram で作る。手で直さない）
-         * GAME（修飾キーは Windows の呼び方）
-         * .-------+-------+-------+-------+-------+-------+-------.   .-------+-------+-------+-------+-------+-------+-------.
-         * |       |       |       |       |       |       |  ---  |   |  ---  |       |       |       |       |       |   \   |
-         * |-------+-------+-------+-------+-------+-------+-------|   |-------+-------+-------+-------+-------+-------+-------|
-         * |       |       |       |       |       |       |       |   |       |       |       |       |       |       |       |
-         * |-------+-------+-------+-------+-------+-------+-------|   |-------+-------+-------+-------+-------+-------+-------|
-         * |       |       |       |       |       |       |   x   |   |   x   |       |       |       |       |       |       |
-         * |-------+-------+-------+-------+-------+-------+-------|   |-------+-------+-------+-------+-------+-------+-------|
-         * | Ctrl  |  Alt  |   x   |   x   |GLower |       |       |   |       |       | Raise |   x   | Ctrl  |  Alt  |   x   |
-         * '-------+-------+-------+-------+-------+-------+-------'   '-------+-------+-------+-------+-------+-------+-------'
-         * GLower = 押している間 G LOWER
-         */
-        game_layer {
-            display-name = "GAME";
-            bindings = <
-    &trans     &trans   &trans    &trans        &trans    &trans                                                &trans    &trans    &trans    &trans    &trans    &kp BSLH
-    &trans     &trans   &trans    &trans        &trans    &trans    &trans                              &trans  &trans    &trans    &trans    &trans    &trans    &trans
-    &trans     &trans   &trans    &trans        &trans    &trans    &none                                &none   &trans    &trans    &trans    &trans    &trans    &trans
-    &kp LCTRL  &kp LALT &none     &none         &mo GAME_LOWER &trans &trans                            &trans  &trans    &mo RAISE_WIN &none &kp RCTRL &kp RALT &none
+    &kp ESC   &kp Q    &kp W     &kp E     &kp R     &kp T                                                    &kp Y     &kp U     &kp I     &kp O     &kp P     &kp BSLH
+    &kp TAB   &kp A    &kp S     &kp D     &kp F     &kp G     &kp LBKT                             &kp RBKT  &kp H     &kp J     &kp K     &kp L     &kp SEMI  &kp SQT
+    &kp LSHFT &kp Z    &kp X     &kp C     &kp V     &kp B     &kp CAPS                   &kp LC(LS(ESC))  &kp N     &kp M     &kp COMMA &kp DOT   &kp FSLH  &kp RSHFT
+    &kp LCTRL &kp LALT &kp LGUI  &kp LANG2 &mo WIN_LOWER &kp SPACE &kp DEL                        &kp BSPC  &kp RET   &mo WIN_RAISE &kp LANG1 &kp RCTRL &kp RALT &kp RGUI
             >;
         };
 
         // 記号・F キー・矢印（ErgoDash mini の Lower）。「-」「=」は B の右の N・M の位置（XIAO の場所に「-」「=」がないため）
+        // 今は MAC_LOWER と同じ中身。日本語配列用のキーコードに直す予定
         /* 図（npm run keymap-diagram で作る。手で直さない）
-         * LOWER
+         * WIN LOWER（修飾キーは Windows の呼び方）
          * .-------+-------+-------+-------+-------+-------+-------.   .-------+-------+-------+-------+-------+-------+-------.
          * |  Esc  |   !   |   @   |   #   |   $   |   %   |  ---  |   |  ---  |   ^   |   &   |   *   |   (   |   )   |   |   |
          * |-------+-------+-------+-------+-------+-------+-------|   |-------+-------+-------+-------+-------+-------+-------|
@@ -205,8 +140,8 @@
          * |       |  F11  |  F12  |       |       |       |       |   |       |       |       | Home  | PgUp  | PgDn  |  End  |
          * '-------+-------+-------+-------+-------+-------+-------'   '-------+-------+-------+-------+-------+-------+-------'
          */
-        lower_layer {
-            display-name = "LOWER";
+        win_lower_layer {
+            display-name = "WIN LOWER";
             bindings = <
     &kp ESC   &kp EXCL &kp AT    &kp HASH  &kp DLLR  &kp PRCNT                                             &kp CARET &kp AMPS  &kp STAR  &kp LPAR  &kp RPAR  &kp PIPE
     &kp TILDE &kp F1   &kp F2    &kp F3    &kp F4    &kp F5    &kp LBRC                            &kp RBRC  &kp LEFT  &kp DOWN  &kp UP    &kp RIGHT &kp COLON &kp DQT
@@ -215,35 +150,9 @@
             >;
         };
 
-        // 数字・ショートカット（ErgoDash mini の Raise、Mac 用）
+        // 数字・ショートカット（Windows 用）。Mac の Cmd の代わりに Ctrl
         /* 図（npm run keymap-diagram で作る。手で直さない）
-         * RAISE
-         * .-------+-------+-------+-------+-------+-------+-------.   .-------+-------+-------+-------+-------+-------+-------.
-         * |  Esc  |   1   |   2   |   3   |   4   |   5   |  ---  |   |  ---  |   6   |   7   |   8   |   9   |   0   |   \   |
-         * |-------+-------+-------+-------+-------+-------+-------|   |-------+-------+-------+-------+-------+-------+-------|
-         * |Ctrl+Up| Cmd+A | Cmd+S |  F11  | Cmd+F | Cmd+G | Cmd+R |   |   }   | Left  | Down  |  Up   | Right |   :   |   "   |
-         * |-------+-------+-------+-------+-------+-------+-------|   |-------+-------+-------+-------+-------+-------+-------|
-         * | Shift | Cmd+Z | Cmd+X | Cmd+C | Cmd+V | Redo  | Space |   | Enter |   -   |   =   |   <   |   >   |   /   | Shift |
-         * |-------+-------+-------+-------+-------+-------+-------|   |-------+-------+-------+-------+-------+-------+-------|
-         * |       |PrevTab|NextTab|       |       |       |       |   |       |       |       | Home  | PgUp  | PgDn  |  End  |
-         * '-------+-------+-------+-------+-------+-------+-------'   '-------+-------+-------+-------+-------+-------+-------'
-         * Redo = Cmd+Sft+Z
-         * PrevTab = Ctrl+Sft+Tab
-         * NextTab = Ctrl+Tab
-         */
-        raise_mac_layer {
-            display-name = "RAISE";
-            bindings = <
-    &kp ESC     &kp N1      &kp N2     &kp N3     &kp N4     &kp N5                                         &kp N6    &kp N7    &kp N8    &kp N9    &kp N0    &kp BSLH
-    &kp LC(UP)  &kp LG(A)   &kp LG(S)  &kp F11    &kp LG(F)  &kp LG(G)  &kp LG(R)                      &kp RBRC  &kp LEFT  &kp DOWN  &kp UP    &kp RIGHT &kp COLON &kp DQT
-    &kp LSHFT   &kp LG(Z)   &kp LG(X)  &kp LG(C)  &kp LG(V)  &kp LG(LS(Z)) &kp SPACE                   &kp RET   &kp MINUS &kp EQUAL &kp LT    &kp GT    &kp FSLH  &kp RSHFT
-    &trans      &kp LC(LS(TAB)) &kp LC(TAB) &trans &trans    &trans     &trans                         &trans    &trans    &trans    &kp HOME  &kp PG_UP &kp PG_DN &kp END
-            >;
-        };
-
-        // 数字・ショートカット（Windows 用）。Cmd の代わりに Ctrl
-        /* 図（npm run keymap-diagram で作る。手で直さない）
-         * RAISE W（修飾キーは Windows の呼び方）
+         * WIN RAISE（修飾キーは Windows の呼び方）
          * .-------+-------+-------+-------+-------+-------+-------.   .-------+-------+-------+-------+-------+-------+-------.
          * |  Esc  |   1   |   2   |   3   |   4   |   5   |  ---  |   |  ---  |   6   |   7   |   8   |   9   |   0   |   \   |
          * |-------+-------+-------+-------+-------+-------+-------|   |-------+-------+-------+-------+-------+-------+-------|
@@ -256,8 +165,8 @@
          * PrevTab = Ctrl+Sft+Tab
          * NextTab = Ctrl+Tab
          */
-        raise_win_layer {
-            display-name = "RAISE W";
+        win_raise_layer {
+            display-name = "WIN RAISE";
             bindings = <
     &kp ESC     &kp N1      &kp N2     &kp N3     &kp N4     &kp N5                                         &kp N6    &kp N7    &kp N8    &kp N9    &kp N0    &kp BSLH
     &kp LG(TAB) &kp LC(A)   &kp LC(S)  &kp LG(D)  &kp LC(F)  &kp F3     &kp F5                         &kp RBRC  &kp LEFT  &kp DOWN  &kp UP    &kp RIGHT &kp COLON &kp DQT
@@ -266,9 +175,35 @@
             >;
         };
 
+        // ===== ゲーム（Windows の上に重ねる） =====
+
+        // Windows キーと IME の切り替えを外す。&trans の所は WIN が効く
+        /* 図（npm run keymap-diagram で作る。手で直さない）
+         * GAME（修飾キーは Windows の呼び方）
+         * .-------+-------+-------+-------+-------+-------+-------.   .-------+-------+-------+-------+-------+-------+-------.
+         * |       |       |       |       |       |       |  ---  |   |  ---  |       |       |       |       |       |   \   |
+         * |-------+-------+-------+-------+-------+-------+-------|   |-------+-------+-------+-------+-------+-------+-------|
+         * |       |       |       |       |       |       |       |   |       |       |       |       |       |       |       |
+         * |-------+-------+-------+-------+-------+-------+-------|   |-------+-------+-------+-------+-------+-------+-------|
+         * |       |       |       |       |       |       |   x   |   |   x   |       |       |       |       |       |       |
+         * |-------+-------+-------+-------+-------+-------+-------|   |-------+-------+-------+-------+-------+-------+-------|
+         * | Ctrl  |  Alt  |   x   |   x   | Lower |       |       |   |       |       | Raise |   x   | Ctrl  |  Alt  |   x   |
+         * '-------+-------+-------+-------+-------+-------+-------'   '-------+-------+-------+-------+-------+-------+-------'
+         * Lower・Raise = 押している間、そのモードの Lower・Raise
+         */
+        game_layer {
+            display-name = "GAME";
+            bindings = <
+    &trans     &trans   &trans    &trans        &trans    &trans                                                &trans    &trans    &trans    &trans    &trans    &kp BSLH
+    &trans     &trans   &trans    &trans        &trans    &trans    &trans                              &trans  &trans    &trans    &trans    &trans    &trans    &trans
+    &trans     &trans   &trans    &trans        &trans    &trans    &none                                &none   &trans    &trans    &trans    &trans    &trans    &trans
+    &kp LCTRL  &kp LALT &none     &none         &mo GAME_LOWER &trans &trans                            &trans  &trans    &mo GAME_RAISE &none &kp RCTRL &kp RALT &none
+            >;
+        };
+
         // ゲーム用の Lower（Corne の GAME_LOWER）。左手だけで数字と F キー
         /* 図（npm run keymap-diagram で作る。手で直さない）
-         * G LOWER（修飾キーは Windows の呼び方）
+         * GAME LOWER（修飾キーは Windows の呼び方）
          * .-------+-------+-------+-------+-------+-------+-------.   .-------+-------+-------+-------+-------+-------+-------.
          * |  Esc  |   1   |   2   |   3   |   4   |   5   |  ---  |   |  ---  |   6   |   7   |   8   |   9   |   0   |   \   |
          * |-------+-------+-------+-------+-------+-------+-------|   |-------+-------+-------+-------+-------+-------+-------|
@@ -282,7 +217,7 @@
          * NextTab = Ctrl+Tab
          */
         game_lower_layer {
-            display-name = "G LOWER";
+            display-name = "GAME LOWER";
             bindings = <
     &kp ESC   &kp N1   &kp N2    &kp N3    &kp N4    &kp N5                                              &kp N6    &kp N7    &kp N8    &kp N9    &kp N0    &kp BSLH
     &kp F1    &kp N6   &kp N7    &kp N8    &kp N9    &kp N0    &none                               &none     &kp LEFT  &kp DOWN  &kp UP    &kp RIGHT &kp LC(LS(TAB)) &kp LC(TAB)
@@ -291,9 +226,113 @@
             >;
         };
 
+        // ゲーム用の Raise。今は WIN RAISE と同じ中身
+        /* 図（npm run keymap-diagram で作る。手で直さない）
+         * GAME RAISE（修飾キーは Windows の呼び方）
+         * .-------+-------+-------+-------+-------+-------+-------.   .-------+-------+-------+-------+-------+-------+-------.
+         * |  Esc  |   1   |   2   |   3   |   4   |   5   |  ---  |   |  ---  |   6   |   7   |   8   |   9   |   0   |   \   |
+         * |-------+-------+-------+-------+-------+-------+-------|   |-------+-------+-------+-------+-------+-------+-------|
+         * |Win+Tab|Ctrl+A |Ctrl+S | Win+D |Ctrl+F |  F3   |  F5   |   |   }   | Left  | Down  |  Up   | Right |   :   |   "   |
+         * |-------+-------+-------+-------+-------+-------+-------|   |-------+-------+-------+-------+-------+-------+-------|
+         * | Shift |Ctrl+Z |Ctrl+X |Ctrl+C |Ctrl+V |Ctrl+Y | Space |   | Enter |   -   |   =   |   <   |   >   |   /   | Shift |
+         * |-------+-------+-------+-------+-------+-------+-------|   |-------+-------+-------+-------+-------+-------+-------|
+         * |       |PrevTab|NextTab|       |       |       |       |   |       |       |       | Home  | PgUp  | PgDn  |  End  |
+         * '-------+-------+-------+-------+-------+-------+-------'   '-------+-------+-------+-------+-------+-------+-------'
+         * PrevTab = Ctrl+Sft+Tab
+         * NextTab = Ctrl+Tab
+         */
+        game_raise_layer {
+            display-name = "GAME RAISE";
+            bindings = <
+    &kp ESC     &kp N1      &kp N2     &kp N3     &kp N4     &kp N5                                         &kp N6    &kp N7    &kp N8    &kp N9    &kp N0    &kp BSLH
+    &kp LG(TAB) &kp LC(A)   &kp LC(S)  &kp LG(D)  &kp LC(F)  &kp F3     &kp F5                         &kp RBRC  &kp LEFT  &kp DOWN  &kp UP    &kp RIGHT &kp COLON &kp DQT
+    &kp LSHFT   &kp LC(Z)   &kp LC(X)  &kp LC(C)  &kp LC(V)  &kp LC(Y)  &kp SPACE                      &kp RET   &kp MINUS &kp EQUAL &kp LT    &kp GT    &kp FSLH  &kp RSHFT
+    &trans      &kp LC(LS(TAB)) &kp LC(TAB) &trans &trans    &trans     &trans                         &trans    &trans    &trans    &kp HOME  &kp PG_UP &kp PG_DN &kp END
+            >;
+        };
+
+        // ===== Mac（プライベートの Mac・参画先の Mac で共通） =====
+
+        // Mac の土台（ErgoDash mini のベース）
+        /* 図（npm run keymap-diagram で作る。手で直さない）
+         * MAC
+         * .-------+-------+-------+-------+-------+-------+-------.   .-------+-------+-------+-------+-------+-------+-------.
+         * |  Esc  |   Q   |   W   |   E   |   R   |   T   |  ---  |   |  ---  |   Y   |   U   |   I   |   O   |   P   |   ¥   |
+         * |-------+-------+-------+-------+-------+-------+-------|   |-------+-------+-------+-------+-------+-------+-------|
+         * |  Tab  |   A   |   S   |   D   |   F   |   G   |   [   |   |   ]   |   H   |   J   |   K   |   L   |   ;   |   '   |
+         * |-------+-------+-------+-------+-------+-------+-------|   |-------+-------+-------+-------+-------+-------+-------|
+         * | Shift |   Z   |   X   |   C   |   V   |   B   | Caps  |   | FQuit |   N   |   M   |   ,   |   .   |   /   | Shift |
+         * |-------+-------+-------+-------+-------+-------+-------|   |-------+-------+-------+-------+-------+-------+-------|
+         * |  Cmd  |  Opt  | Ctrl  | 英数  | Lower | Space |  Del  |   | Bksp  | Enter | Raise | かな  |  Cmd  |  Opt  | Ctrl  |
+         * '-------+-------+-------+-------+-------+-------+-------'   '-------+-------+-------+-------+-------+-------+-------'
+         * ¥ = Opt+Y で ¥、Shift と一緒なら |
+         * FQuit = Cmd+Opt+Esc
+         * Lower・Raise = 押している間、そのモードの Lower・Raise
+         */
+        mac_layer {
+            display-name = "MAC";
+            bindings = <
+    &kp ESC   &kp Q    &kp W     &kp E     &kp R     &kp T                                                    &kp Y     &kp U     &kp I     &kp O     &kp P     &yen_mac
+    &kp TAB   &kp A    &kp S     &kp D     &kp F     &kp G     &kp LBKT                             &kp RBKT  &kp H     &kp J     &kp K     &kp L     &kp SEMI  &kp SQT
+    &kp LSHFT &kp Z    &kp X     &kp C     &kp V     &kp B     &kp CAPS                   &kp LG(LA(ESC))  &kp N     &kp M     &kp COMMA &kp DOT   &kp FSLH  &kp RSHFT
+    &kp LGUI  &kp LALT &kp LCTRL &kp LANG2 &mo MAC_LOWER &kp SPACE &kp DEL                        &kp BSPC  &kp RET   &mo MAC_RAISE &kp LANG1 &kp RGUI &kp RALT &kp RCTRL
+            >;
+        };
+
+        // 記号・F キー・矢印（ErgoDash mini の Lower）。「-」「=」は B の右の N・M の位置（XIAO の場所に「-」「=」がないため）
+        /* 図（npm run keymap-diagram で作る。手で直さない）
+         * MAC LOWER
+         * .-------+-------+-------+-------+-------+-------+-------.   .-------+-------+-------+-------+-------+-------+-------.
+         * |  Esc  |   !   |   @   |   #   |   $   |   %   |  ---  |   |  ---  |   ^   |   &   |   *   |   (   |   )   |   |   |
+         * |-------+-------+-------+-------+-------+-------+-------|   |-------+-------+-------+-------+-------+-------+-------|
+         * |   ~   |  F1   |  F2   |  F3   |  F4   |  F5   |   {   |   |   }   | Left  | Down  |  Up   | Right |   :   |   "   |
+         * |-------+-------+-------+-------+-------+-------+-------|   |-------+-------+-------+-------+-------+-------+-------|
+         * | Shift |  F6   |  F7   |  F8   |  F9   |  F10  | Space |   | Enter |   -   |   =   |   <   |   >   |   ?   | Shift |
+         * |-------+-------+-------+-------+-------+-------+-------|   |-------+-------+-------+-------+-------+-------+-------|
+         * |       |  F11  |  F12  |       |       |       |       |   |       |       |       | Home  | PgUp  | PgDn  |  End  |
+         * '-------+-------+-------+-------+-------+-------+-------'   '-------+-------+-------+-------+-------+-------+-------'
+         */
+        mac_lower_layer {
+            display-name = "MAC LOWER";
+            bindings = <
+    &kp ESC   &kp EXCL &kp AT    &kp HASH  &kp DLLR  &kp PRCNT                                             &kp CARET &kp AMPS  &kp STAR  &kp LPAR  &kp RPAR  &kp PIPE
+    &kp TILDE &kp F1   &kp F2    &kp F3    &kp F4    &kp F5    &kp LBRC                            &kp RBRC  &kp LEFT  &kp DOWN  &kp UP    &kp RIGHT &kp COLON &kp DQT
+    &kp LSHFT &kp F6   &kp F7    &kp F8    &kp F9    &kp F10   &kp SPACE                           &kp RET   &kp MINUS &kp EQUAL &kp LT    &kp GT    &kp QMARK &kp RSHFT
+    &trans    &kp F11  &kp F12   &trans    &trans    &trans    &trans                              &trans    &trans    &trans    &kp HOME  &kp PG_UP &kp PG_DN &kp END
+            >;
+        };
+
+        // 数字・ショートカット（ErgoDash mini の Raise）
+        /* 図（npm run keymap-diagram で作る。手で直さない）
+         * MAC RAISE
+         * .-------+-------+-------+-------+-------+-------+-------.   .-------+-------+-------+-------+-------+-------+-------.
+         * |  Esc  |   1   |   2   |   3   |   4   |   5   |  ---  |   |  ---  |   6   |   7   |   8   |   9   |   0   |   \   |
+         * |-------+-------+-------+-------+-------+-------+-------|   |-------+-------+-------+-------+-------+-------+-------|
+         * |Ctrl+Up| Cmd+A | Cmd+S |  F11  | Cmd+F | Cmd+G | Cmd+R |   |   }   | Left  | Down  |  Up   | Right |   :   |   "   |
+         * |-------+-------+-------+-------+-------+-------+-------|   |-------+-------+-------+-------+-------+-------+-------|
+         * | Shift | Cmd+Z | Cmd+X | Cmd+C | Cmd+V | Redo  | Space |   | Enter |   -   |   =   |   <   |   >   |   /   | Shift |
+         * |-------+-------+-------+-------+-------+-------+-------|   |-------+-------+-------+-------+-------+-------+-------|
+         * |       |PrevTab|NextTab|       |       |       |       |   |       |       |       | Home  | PgUp  | PgDn  |  End  |
+         * '-------+-------+-------+-------+-------+-------+-------'   '-------+-------+-------+-------+-------+-------+-------'
+         * Redo = Cmd+Sft+Z
+         * PrevTab = Ctrl+Sft+Tab
+         * NextTab = Ctrl+Tab
+         */
+        mac_raise_layer {
+            display-name = "MAC RAISE";
+            bindings = <
+    &kp ESC     &kp N1      &kp N2     &kp N3     &kp N4     &kp N5                                         &kp N6    &kp N7    &kp N8    &kp N9    &kp N0    &kp BSLH
+    &kp LC(UP)  &kp LG(A)   &kp LG(S)  &kp F11    &kp LG(F)  &kp LG(G)  &kp LG(R)                      &kp RBRC  &kp LEFT  &kp DOWN  &kp UP    &kp RIGHT &kp COLON &kp DQT
+    &kp LSHFT   &kp LG(Z)   &kp LG(X)  &kp LG(C)  &kp LG(V)  &kp LG(LS(Z)) &kp SPACE                   &kp RET   &kp MINUS &kp EQUAL &kp LT    &kp GT    &kp FSLH  &kp RSHFT
+    &trans      &kp LC(LS(TAB)) &kp LC(TAB) &trans &trans    &trans     &trans                         &trans    &trans    &trans    &kp HOME  &kp PG_UP &kp PG_DN &kp END
+            >;
+        };
+
+        // ===== 共通 =====
+
         // Lower + Raise。GAME、Bluetooth の接続先、USB / Bluetooth、書き込みモード
         //   W = GAME に入る・出る（モードは PC を選ぶと切り替わるので、MAC・WIN を選ぶキーはない）
-        //   A = Win、S = Mac1、D = Mac2（接続先 0〜2）、F・G = 接続先 3・4（予備）、Tab = 今の接続先の登録を消す
+        //   A = Windows、S = プライベートの Mac、D = 参画先の Mac（接続先 0〜2）、F・G = 接続先 3・4（予備）、Tab = 今の接続先の登録を消す
         //   Z = USB、X = Bluetooth、C = USB と Bluetooth を切り替え
         //   R・U = 再起動、T・Y = 書き込みモード（押した側の XIAO だけ）
         /* 図（npm run keymap-diagram で作る。手で直さない）
