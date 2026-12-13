@@ -139,7 +139,7 @@
          * |-------+-------+-------+-------+-------+-------+-------|                     |-------+-------+-------+-------+-------+-------+-------|
          * |  F6   |  F7   |  F8   |  F9   |  F10  |   {   |   [   |                     | Enter |   ]   |   }   |   <   |   >   |   ?   | Shift |
          * |-------+-------+-------+---+---+---+---+-------+-------+-------.     .-------+-------+-------+---+---+---+---+-------+-------+-------|
-         * |(Ctrl) |  F11  |  F12  |   | (英数) |   |(Lower)|(Space)| (Del) |     |(Bksp) |(Enter)|(Raise)|   | Home  |   | PgUp  | PgDn  |  End  |
+         * |  F11  |  F12  | (Win) |   | (英数) |   |(Lower)|(Space)| (Del) |     |(Bksp) |(Enter)|(Raise)|   | Home  |   | PgUp  | PgDn  |  End  |
          * '-------+-------+-------+---+-------+---+-------+-------+-------'     '-------+-------+-------+---+-------+---+-------+-------+-------'
          * Lower・Raise = 押している間、そのモードの Lower・Raise
          */
@@ -149,7 +149,7 @@
     &kp TILDE &kp EXCL &kp AT    &kp HASH  &kp DLLR  &kp PRCNT                                             &kp CARET &kp AMPS  &kp STAR  &kp LPAR  &kp RPAR  &kp PIPE
     &kp F1    &kp F2   &kp F3    &kp F4    &kp F5    &kp UNDER &kp MINUS                           &trans    &kp EQUAL &kp PLUS  &none     &none     &kp COLON &kp DQT
     &kp F6    &kp F7   &kp F8    &kp F9    &kp F10   &kp LBRC  &kp LBKT                            &kp RET   &kp RBKT  &kp RBRC  &kp LT    &kp GT    &kp QMARK &kp RSHFT
-    &trans    &kp F11  &kp F12   &trans    &trans    &trans    &trans                              &trans    &trans    &trans    &kp HOME  &kp PG_UP &kp PG_DN &kp END
+    &kp F11   &kp F12  &trans    &trans    &trans    &trans    &trans                              &trans    &trans    &trans    &kp HOME  &kp PG_UP &kp PG_DN &kp END
             >;
         };
 
@@ -300,7 +300,7 @@
          * |-------+-------+-------+-------+-------+-------+-------|                     |-------+-------+-------+-------+-------+-------+-------|
          * |  F6   |  F7   |  F8   |  F9   |  F10  |   {   |   [   |                     | Enter |   ]   |   }   |   <   |   >   |   ?   | Shift |
          * |-------+-------+-------+---+---+---+---+-------+-------+-------.     .-------+-------+-------+---+---+---+---+-------+-------+-------|
-         * | (Cmd) |  F11  |  F12  |   | (英数) |   |(Lower)|(Space)| (Del) |     |(Bksp) |(Enter)|(Raise)|   | Home  |   | PgUp  | PgDn  |  End  |
+         * |  F11  |  F12  |(Ctrl) |   | (英数) |   |(Lower)|(Space)| (Del) |     |(Bksp) |(Enter)|(Raise)|   | Home  |   | PgUp  | PgDn  |  End  |
          * '-------+-------+-------+---+-------+---+-------+-------+-------'     '-------+-------+-------+---+-------+---+-------+-------+-------'
          * Lower・Raise = 押している間、そのモードの Lower・Raise
          */
@@ -310,7 +310,7 @@
     &kp TILDE &kp EXCL &kp AT    &kp HASH  &kp DLLR  &kp PRCNT                                             &kp CARET &kp AMPS  &kp STAR  &kp LPAR  &kp RPAR  &kp PIPE
     &kp F1    &kp F2   &kp F3    &kp F4    &kp F5    &kp UNDER &kp MINUS                           &trans    &kp EQUAL &kp PLUS  &none     &none     &kp COLON &kp DQT
     &kp F6    &kp F7   &kp F8    &kp F9    &kp F10   &kp LBRC  &kp LBKT                            &kp RET   &kp RBKT  &kp RBRC  &kp LT    &kp GT    &kp QMARK &kp RSHFT
-    &trans    &kp F11  &kp F12   &trans    &trans    &trans    &trans                              &trans    &trans    &trans    &kp HOME  &kp PG_UP &kp PG_DN &kp END
+    &kp F11   &kp F12  &trans    &trans    &trans    &trans    &trans                              &trans    &trans    &trans    &kp HOME  &kp PG_UP &kp PG_DN &kp END
             >;
         };
 
