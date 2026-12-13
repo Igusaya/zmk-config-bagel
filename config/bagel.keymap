@@ -104,6 +104,7 @@
 
         // Windows の土台。Mac の Cmd → Ctrl、Opt → Alt、Ctrl → Win に置き換え。
         // 英数・かなは Mac と同じ LANG2・LANG1。Microsoft IME は LANG1 で IME オン、LANG2 で IME オフになる
+        // ErgoDash mini の FQuit の場所は Chrome の DevTools（Ctrl+Shift+I）
         /* 図（npm run keymap-diagram で作る。手で直さない）
          * WIN（修飾キーは Windows の呼び方）
          * .-------+-------+-------+-------+-------+-------.                                     .-------+-------+-------+-------+-------+-------.
@@ -111,19 +112,19 @@
          * |-------+-------+-------+-------+-------+-------+-------.                     .-------+-------+-------+-------+-------+-------+-------|
          * |  Tab  |   A   |   S   |   D   |   F   |   G   |   [   |                     |   ]   |   H   |   J   |   K   |   L   |   ;   |   '   |
          * |-------+-------+-------+-------+-------+-------+-------|                     |-------+-------+-------+-------+-------+-------+-------|
-         * | Shift |   Z   |   X   |   C   |   V   |   B   | Caps  |                     |TaskMgr|   N   |   M   |   ,   |   .   |   /   | Shift |
+         * | Shift |   Z   |   X   |   C   |   V   |   B   | Caps  |                     |DevTool|   N   |   M   |   ,   |   .   |   /   | Shift |
          * |-------+-------+-------+---+---+---+---+-------+-------+-------.     .-------+-------+-------+---+---+---+---+-------+-------+-------|
          * | Ctrl  |  Alt  |  Win  |   |  英数  |   | Lower | Space |  Del  |     | Bksp  | Enter | Raise |   |  かな  |   | Ctrl  |  Alt  |  Win  |
          * '-------+-------+-------+---+-------+---+-------+-------+-------'     '-------+-------+-------+---+-------+---+-------+-------+-------'
          * Lower・Raise = 押している間、そのモードの Lower・Raise
-         * TaskMgr = Ctrl+Sft+Esc
+         * DevTool = Ctrl+Sft+I
          */
         win_layer {
             display-name = "WIN";
             bindings = <
     &kp ESC   &kp Q    &kp W     &kp E     &kp R     &kp T                                                    &kp Y     &kp U     &kp I     &kp O     &kp P     &kp BSLH
     &kp TAB   &kp A    &kp S     &kp D     &kp F     &kp G     &kp LBKT                             &kp RBKT  &kp H     &kp J     &kp K     &kp L     &kp SEMI  &kp SQT
-    &kp LSHFT &kp Z    &kp X     &kp C     &kp V     &kp B     &kp CAPS                   &kp LC(LS(ESC))  &kp N     &kp M     &kp COMMA &kp DOT   &kp FSLH  &kp RSHFT
+    &kp LSHFT &kp Z     &kp X     &kp C     &kp V     &kp B     &kp CAPS                        &kp LC(LS(I)) &kp N     &kp M     &kp COMMA &kp DOT   &kp FSLH  &kp RSHFT
     &kp LCTRL &kp LALT &kp LGUI  &kp LANG2 &mo WIN_LOWER &kp SPACE &kp DEL                        &kp BSPC  &kp RET   &mo WIN_RAISE &kp LANG1 &kp RCTRL &kp RALT &kp RGUI
             >;
         };
@@ -155,7 +156,6 @@
 
         // 数字・ショートカット（Windows 用）。Mac の Cmd の代わりに Ctrl
         // 右手の一番下の段：行頭・単語左・単語右・行末（Home・Ctrl+←・Ctrl+→・End。Mac の Raise と同じ場所）
-        // Caps の場所：Chrome の DevTools（Ctrl+Shift+I）
         /* 図（npm run keymap-diagram で作る。手で直さない）
          * WIN RAISE（修飾キーは Windows の呼び方）
          * .-------+-------+-------+-------+-------+-------.                                     .-------+-------+-------+-------+-------+-------.
@@ -163,11 +163,10 @@
          * |-------+-------+-------+-------+-------+-------+-------.                     .-------+-------+-------+-------+-------+-------+-------|
          * |Win+Tab|Ctrl+A |Ctrl+S | Win+D |Ctrl+F |  F3   |  F5   |                     |   }   | Left  | Down  |  Up   | Right |   :   |   "   |
          * |-------+-------+-------+-------+-------+-------+-------|                     |-------+-------+-------+-------+-------+-------+-------|
-         * | Shift |Ctrl+Z |Ctrl+X |Ctrl+C |Ctrl+V |Ctrl+Y |DevTool|                     |       |       |       |   <   |   >   |   /   | Shift |
+         * | Shift |Ctrl+Z |Ctrl+X |Ctrl+C |Ctrl+V |Ctrl+Y |       |                     |       |       |       |   <   |   >   |   /   | Shift |
          * |-------+-------+-------+---+---+---+---+-------+-------+-------.     .-------+-------+-------+---+---+---+---+-------+-------+-------|
          * |(Ctrl) |PrevTab|NextTab|   | (英数) |   |(Lower)|(Space)| (Del) |     |(Bksp) |(Enter)|(Raise)|   | Home  |   | 単語左 | 単語右 |  End  |
          * '-------+-------+-------+---+-------+---+-------+-------+-------'     '-------+-------+-------+---+-------+---+-------+-------+-------'
-         * DevTool = Ctrl+Sft+I
          * PrevTab = Ctrl+Sft+Tab
          * NextTab = Ctrl+Tab
          * Lower・Raise = 押している間、そのモードの Lower・Raise
@@ -179,7 +178,7 @@
             bindings = <
     &kp ESC     &kp N1      &kp N2     &kp N3     &kp N4     &kp N5                                         &kp N6    &kp N7    &kp N8    &kp N9    &kp N0    &kp BSLH
     &kp LG(TAB) &kp LC(A)   &kp LC(S)  &kp LG(D)  &kp LC(F)  &kp F3     &kp F5                         &kp RBRC  &kp LEFT  &kp DOWN  &kp UP    &kp RIGHT &kp COLON &kp DQT
-    &kp LSHFT &kp LC(Z) &kp LC(X) &kp LC(C) &kp LC(V) &kp LC(Y) &kp LC(LS(I))                   &none     &none     &none     &kp LT    &kp GT    &kp FSLH  &kp RSHFT
+    &kp LSHFT &kp LC(Z) &kp LC(X) &kp LC(C) &kp LC(V) &kp LC(Y) &none                           &none     &none     &none     &kp LT    &kp GT    &kp FSLH  &kp RSHFT
     &trans      &kp LC(LS(TAB)) &kp LC(TAB) &trans &trans    &trans     &trans                         &trans    &trans    &trans    &kp HOME  &kp LC(LEFT) &kp LC(RIGHT) &kp END
             >;
         };
@@ -266,7 +265,7 @@
 
         // ===== Mac（プライベートの Mac・参画先の Mac で共通） =====
 
-        // Mac の土台（ErgoDash mini のベース）
+        // Mac の土台（ErgoDash mini のベース）。ErgoDash mini の FQuit の場所は Chrome の DevTools（Cmd+Opt+I）
         /* 図（npm run keymap-diagram で作る。手で直さない）
          * MAC
          * .-------+-------+-------+-------+-------+-------.                                     .-------+-------+-------+-------+-------+-------.
@@ -274,20 +273,20 @@
          * |-------+-------+-------+-------+-------+-------+-------.                     .-------+-------+-------+-------+-------+-------+-------|
          * |  Tab  |   A   |   S   |   D   |   F   |   G   |   [   |                     |   ]   |   H   |   J   |   K   |   L   |   ;   |   '   |
          * |-------+-------+-------+-------+-------+-------+-------|                     |-------+-------+-------+-------+-------+-------+-------|
-         * | Shift |   Z   |   X   |   C   |   V   |   B   | Caps  |                     | FQuit |   N   |   M   |   ,   |   .   |   /   | Shift |
+         * | Shift |   Z   |   X   |   C   |   V   |   B   | Caps  |                     |DevTool|   N   |   M   |   ,   |   .   |   /   | Shift |
          * |-------+-------+-------+---+---+---+---+-------+-------+-------.     .-------+-------+-------+---+---+---+---+-------+-------+-------|
          * |  Cmd  |  Opt  | Ctrl  |   |  英数  |   | Lower | Space |  Del  |     | Bksp  | Enter | Raise |   |  かな  |   |  Cmd  |  Opt  | Ctrl  |
          * '-------+-------+-------+---+-------+---+-------+-------+-------'     '-------+-------+-------+---+-------+---+-------+-------+-------'
          * Lower・Raise = 押している間、そのモードの Lower・Raise
          * ¥ = Opt+Y で ¥、Shift と一緒なら |
-         * FQuit = Cmd+Opt+Esc
+         * DevTool = Cmd+Opt+I
          */
         mac_layer {
             display-name = "MAC";
             bindings = <
     &kp ESC   &kp Q    &kp W     &kp E     &kp R     &kp T                                                    &kp Y     &kp U     &kp I     &kp O     &kp P     &yen_mac
     &kp TAB   &kp A    &kp S     &kp D     &kp F     &kp G     &kp LBKT                             &kp RBKT  &kp H     &kp J     &kp K     &kp L     &kp SEMI  &kp SQT
-    &kp LSHFT &kp Z    &kp X     &kp C     &kp V     &kp B     &kp CAPS                   &kp LG(LA(ESC))  &kp N     &kp M     &kp COMMA &kp DOT   &kp FSLH  &kp RSHFT
+    &kp LSHFT &kp Z     &kp X     &kp C     &kp V     &kp B     &kp CAPS                        &kp LG(LA(I)) &kp N     &kp M     &kp COMMA &kp DOT   &kp FSLH  &kp RSHFT
     &kp LGUI  &kp LALT &kp LCTRL &kp LANG2 &mo MAC_LOWER &kp SPACE &kp DEL                        &kp BSPC  &kp RET   &mo MAC_RAISE &kp LANG1 &kp RGUI &kp RALT &kp RCTRL
             >;
         };
@@ -318,7 +317,7 @@
 
         // 数字・ショートカット（ErgoDash mini の Raise）
         // 右手の一番下の段：行頭・単語左・単語右・行末（Cmd+←・Opt+←・Opt+→・Cmd+→。Mac は Home・End でカーソルが動かないため）
-        // Caps の場所：Chrome の DevTools（Cmd+Opt+I）。N・M の場所：縮小・拡大（Cmd+-・Cmd+=、VS Code など）
+        // N・M の場所：縮小・拡大（Cmd+-・Cmd+=、VS Code など）
         /* 図（npm run keymap-diagram で作る。手で直さない）
          * MAC RAISE
          * .-------+-------+-------+-------+-------+-------.                                     .-------+-------+-------+-------+-------+-------.
@@ -326,12 +325,11 @@
          * |-------+-------+-------+-------+-------+-------+-------.                     .-------+-------+-------+-------+-------+-------+-------|
          * |Ctrl+Up| Cmd+A | Cmd+S |  F11  | Cmd+F | Cmd+G | Cmd+R |                     |   }   | Left  | Down  |  Up   | Right |   :   |   "   |
          * |-------+-------+-------+-------+-------+-------+-------|                     |-------+-------+-------+-------+-------+-------+-------|
-         * | Shift | Cmd+Z | Cmd+X | Cmd+C | Cmd+V | Redo  |DevTool|                     |       | Cmd+- | Cmd+= |   <   |   >   |   /   | Shift |
+         * | Shift | Cmd+Z | Cmd+X | Cmd+C | Cmd+V | Redo  |       |                     |       | Cmd+- | Cmd+= |   <   |   >   |   /   | Shift |
          * |-------+-------+-------+---+---+---+---+-------+-------+-------.     .-------+-------+-------+---+---+---+---+-------+-------+-------|
          * | (Cmd) |PrevTab|NextTab|   | (英数) |   |(Lower)|(Space)| (Del) |     |(Bksp) |(Enter)|(Raise)|   |  行頭  |   | 単語左 | 単語右 |  行末  |
          * '-------+-------+-------+---+-------+---+-------+-------+-------'     '-------+-------+-------+---+-------+---+-------+-------+-------'
          * Redo = Cmd+Sft+Z
-         * DevTool = Cmd+Opt+I
          * PrevTab = Ctrl+Sft+Tab
          * NextTab = Ctrl+Tab
          * Lower・Raise = 押している間、そのモードの Lower・Raise
@@ -345,7 +343,7 @@
             bindings = <
     &kp ESC     &kp N1      &kp N2     &kp N3     &kp N4     &kp N5                                         &kp N6    &kp N7    &kp N8    &kp N9    &kp N0    &kp BSLH
     &kp LC(UP)  &kp LG(A)   &kp LG(S)  &kp F11    &kp LG(F)  &kp LG(G)  &kp LG(R)                      &kp RBRC  &kp LEFT  &kp DOWN  &kp UP    &kp RIGHT &kp COLON &kp DQT
-    &kp LSHFT &kp LG(Z) &kp LG(X) &kp LG(C) &kp LG(V) &kp LG(LS(Z)) &kp LG(LA(I))               &none     &kp LG(MINUS) &kp LG(EQUAL) &kp LT    &kp GT    &kp FSLH  &kp RSHFT
+    &kp LSHFT &kp LG(Z) &kp LG(X) &kp LG(C) &kp LG(V) &kp LG(LS(Z)) &none                       &none     &kp LG(MINUS) &kp LG(EQUAL) &kp LT    &kp GT    &kp FSLH  &kp RSHFT
     &trans      &kp LC(LS(TAB)) &kp LC(TAB) &trans &trans    &trans     &trans                         &trans    &trans    &trans    &kp LG(LEFT) &kp LA(LEFT) &kp LA(RIGHT) &kp LG(RIGHT)
             >;
         };
