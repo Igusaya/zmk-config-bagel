@@ -303,6 +303,7 @@
         };
 
         // 数字・ショートカット（ErgoDash mini の Raise）
+        // 右手の一番下の段：行頭・単語左・単語右・行末（Cmd+←・Opt+←・Opt+→・Cmd+→。Mac は Home・End でカーソルが動かないため）
         /* 図（npm run keymap-diagram で作る。手で直さない）
          * MAC RAISE
          * .-------+-------+-------+-------+-------+-------+-------.   .-------+-------+-------+-------+-------+-------+-------.
@@ -312,11 +313,15 @@
          * |-------+-------+-------+-------+-------+-------+-------|   |-------+-------+-------+-------+-------+-------+-------|
          * | Shift | Cmd+Z | Cmd+X | Cmd+C | Cmd+V | Redo  | Space |   | Enter |   -   |   =   |   <   |   >   |   /   | Shift |
          * |-------+-------+-------+-------+-------+-------+-------|   |-------+-------+-------+-------+-------+-------+-------|
-         * |       |PrevTab|NextTab|       |       |       |       |   |       |       |       | Home  | PgUp  | PgDn  |  End  |
+         * |       |PrevTab|NextTab|       |       |       |       |   |       |       |       | 行頭  |単語左 |単語右 | 行末  |
          * '-------+-------+-------+-------+-------+-------+-------'   '-------+-------+-------+-------+-------+-------+-------'
          * Redo = Cmd+Sft+Z
          * PrevTab = Ctrl+Sft+Tab
          * NextTab = Ctrl+Tab
+         * 行頭 = Cmd+Left
+         * 単語左 = Opt+Left
+         * 単語右 = Opt+Right
+         * 行末 = Cmd+Right
          */
         mac_raise_layer {
             display-name = "MAC RAISE";
@@ -324,7 +329,7 @@
     &kp ESC     &kp N1      &kp N2     &kp N3     &kp N4     &kp N5                                         &kp N6    &kp N7    &kp N8    &kp N9    &kp N0    &kp BSLH
     &kp LC(UP)  &kp LG(A)   &kp LG(S)  &kp F11    &kp LG(F)  &kp LG(G)  &kp LG(R)                      &kp RBRC  &kp LEFT  &kp DOWN  &kp UP    &kp RIGHT &kp COLON &kp DQT
     &kp LSHFT   &kp LG(Z)   &kp LG(X)  &kp LG(C)  &kp LG(V)  &kp LG(LS(Z)) &kp SPACE                   &kp RET   &kp MINUS &kp EQUAL &kp LT    &kp GT    &kp FSLH  &kp RSHFT
-    &trans      &kp LC(LS(TAB)) &kp LC(TAB) &trans &trans    &trans     &trans                         &trans    &trans    &trans    &kp HOME  &kp PG_UP &kp PG_DN &kp END
+    &trans      &kp LC(LS(TAB)) &kp LC(TAB) &trans &trans    &trans     &trans                         &trans    &trans    &trans    &kp LG(LEFT) &kp LA(LEFT) &kp LA(RIGHT) &kp LG(RIGHT)
             >;
         };
 
