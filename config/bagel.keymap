@@ -155,6 +155,7 @@
 
         // 数字・ショートカット（Windows 用）。Mac の Cmd の代わりに Ctrl
         // 右手の一番下の段：行頭・単語左・単語右・行末（Home・Ctrl+←・Ctrl+→・End。Mac の Raise と同じ場所）
+        // Caps の場所：Chrome の DevTools（Ctrl+Shift+I）
         /* 図（npm run keymap-diagram で作る。手で直さない）
          * WIN RAISE（修飾キーは Windows の呼び方）
          * .-------+-------+-------+-------+-------+-------.                                     .-------+-------+-------+-------+-------+-------.
@@ -162,10 +163,11 @@
          * |-------+-------+-------+-------+-------+-------+-------.                     .-------+-------+-------+-------+-------+-------+-------|
          * |Win+Tab|Ctrl+A |Ctrl+S | Win+D |Ctrl+F |  F3   |  F5   |                     |   }   | Left  | Down  |  Up   | Right |   :   |   "   |
          * |-------+-------+-------+-------+-------+-------+-------|                     |-------+-------+-------+-------+-------+-------+-------|
-         * | Shift |Ctrl+Z |Ctrl+X |Ctrl+C |Ctrl+V |Ctrl+Y |       |                     |       |       |       |   <   |   >   |   /   | Shift |
+         * | Shift |Ctrl+Z |Ctrl+X |Ctrl+C |Ctrl+V |Ctrl+Y |DevTool|                     |       |       |       |   <   |   >   |   /   | Shift |
          * |-------+-------+-------+---+---+---+---+-------+-------+-------.     .-------+-------+-------+---+---+---+---+-------+-------+-------|
          * |(Ctrl) |PrevTab|NextTab|   | (英数) |   |(Lower)|(Space)| (Del) |     |(Bksp) |(Enter)|(Raise)|   | Home  |   | 単語左 | 単語右 |  End  |
          * '-------+-------+-------+---+-------+---+-------+-------+-------'     '-------+-------+-------+---+-------+---+-------+-------+-------'
+         * DevTool = Ctrl+Sft+I
          * PrevTab = Ctrl+Sft+Tab
          * NextTab = Ctrl+Tab
          * Lower・Raise = 押している間、そのモードの Lower・Raise
@@ -177,7 +179,7 @@
             bindings = <
     &kp ESC     &kp N1      &kp N2     &kp N3     &kp N4     &kp N5                                         &kp N6    &kp N7    &kp N8    &kp N9    &kp N0    &kp BSLH
     &kp LG(TAB) &kp LC(A)   &kp LC(S)  &kp LG(D)  &kp LC(F)  &kp F3     &kp F5                         &kp RBRC  &kp LEFT  &kp DOWN  &kp UP    &kp RIGHT &kp COLON &kp DQT
-    &kp LSHFT &kp LC(Z) &kp LC(X) &kp LC(C) &kp LC(V) &kp LC(Y) &none                           &none     &none     &none     &kp LT    &kp GT    &kp FSLH  &kp RSHFT
+    &kp LSHFT &kp LC(Z) &kp LC(X) &kp LC(C) &kp LC(V) &kp LC(Y) &kp LC(LS(I))                   &none     &none     &none     &kp LT    &kp GT    &kp FSLH  &kp RSHFT
     &trans      &kp LC(LS(TAB)) &kp LC(TAB) &trans &trans    &trans     &trans                         &trans    &trans    &trans    &kp HOME  &kp LC(LEFT) &kp LC(RIGHT) &kp END
             >;
         };
@@ -316,6 +318,7 @@
 
         // 数字・ショートカット（ErgoDash mini の Raise）
         // 右手の一番下の段：行頭・単語左・単語右・行末（Cmd+←・Opt+←・Opt+→・Cmd+→。Mac は Home・End でカーソルが動かないため）
+        // Caps の場所：Chrome の DevTools（Cmd+Opt+I）。N・M の場所：縮小・拡大（Cmd+-・Cmd+=、VS Code など）
         /* 図（npm run keymap-diagram で作る。手で直さない）
          * MAC RAISE
          * .-------+-------+-------+-------+-------+-------.                                     .-------+-------+-------+-------+-------+-------.
@@ -323,11 +326,12 @@
          * |-------+-------+-------+-------+-------+-------+-------.                     .-------+-------+-------+-------+-------+-------+-------|
          * |Ctrl+Up| Cmd+A | Cmd+S |  F11  | Cmd+F | Cmd+G | Cmd+R |                     |   }   | Left  | Down  |  Up   | Right |   :   |   "   |
          * |-------+-------+-------+-------+-------+-------+-------|                     |-------+-------+-------+-------+-------+-------+-------|
-         * | Shift | Cmd+Z | Cmd+X | Cmd+C | Cmd+V | Redo  |       |                     |       |       |       |   <   |   >   |   /   | Shift |
+         * | Shift | Cmd+Z | Cmd+X | Cmd+C | Cmd+V | Redo  |DevTool|                     |       | Cmd+- | Cmd+= |   <   |   >   |   /   | Shift |
          * |-------+-------+-------+---+---+---+---+-------+-------+-------.     .-------+-------+-------+---+---+---+---+-------+-------+-------|
          * | (Cmd) |PrevTab|NextTab|   | (英数) |   |(Lower)|(Space)| (Del) |     |(Bksp) |(Enter)|(Raise)|   |  行頭  |   | 単語左 | 単語右 |  行末  |
          * '-------+-------+-------+---+-------+---+-------+-------+-------'     '-------+-------+-------+---+-------+---+-------+-------+-------'
          * Redo = Cmd+Sft+Z
+         * DevTool = Cmd+Opt+I
          * PrevTab = Ctrl+Sft+Tab
          * NextTab = Ctrl+Tab
          * Lower・Raise = 押している間、そのモードの Lower・Raise
@@ -341,7 +345,7 @@
             bindings = <
     &kp ESC     &kp N1      &kp N2     &kp N3     &kp N4     &kp N5                                         &kp N6    &kp N7    &kp N8    &kp N9    &kp N0    &kp BSLH
     &kp LC(UP)  &kp LG(A)   &kp LG(S)  &kp F11    &kp LG(F)  &kp LG(G)  &kp LG(R)                      &kp RBRC  &kp LEFT  &kp DOWN  &kp UP    &kp RIGHT &kp COLON &kp DQT
-    &kp LSHFT &kp LG(Z) &kp LG(X) &kp LG(C) &kp LG(V) &kp LG(LS(Z)) &none                       &none     &none     &none     &kp LT    &kp GT    &kp FSLH  &kp RSHFT
+    &kp LSHFT &kp LG(Z) &kp LG(X) &kp LG(C) &kp LG(V) &kp LG(LS(Z)) &kp LG(LA(I))               &none     &kp LG(MINUS) &kp LG(EQUAL) &kp LT    &kp GT    &kp FSLH  &kp RSHFT
     &trans      &kp LC(LS(TAB)) &kp LC(TAB) &trans &trans    &trans     &trans                         &trans    &trans    &trans    &kp LG(LEFT) &kp LA(LEFT) &kp LA(RIGHT) &kp LG(RIGHT)
             >;
         };
