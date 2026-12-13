@@ -128,16 +128,16 @@
             >;
         };
 
-        // 記号と F キー。記号は Corne の Lower と同じ場所（左手の _ - { [ だけ、F キーの分 1 列右）。矢印は Raise
+        // 記号と F キー。記号はおおむね Corne の Lower と同じ場所。土台の [ ] の場所は { }（ErgoDash mini と同じ）。矢印は Raise
         // 今は MAC_LOWER と同じ中身。日本語配列用のキーコードに直す予定
         /* 図（npm run keymap-diagram で作る。手で直さない）
          * WIN LOWER（修飾キーは Windows の呼び方）
          * .-------+-------+-------+-------+-------+-------.                                     .-------+-------+-------+-------+-------+-------.
          * |   ~   |   !   |   @   |   #   |   $   |   %   |                                     |   ^   |   &   |   *   |   (   |   )   |   |   |
          * |-------+-------+-------+-------+-------+-------+-------.                     .-------+-------+-------+-------+-------+-------+-------|
-         * |  F1   |  F2   |  F3   |  F4   |  F5   |   _   |   -   |                     |  (])  |   =   |   +   |   x   |   x   |   :   |   "   |
+         * |  F1   |  F2   |  F3   |  F4   |  F5   |   _   |   {   |                     |   }   |   =   |   +   |   x   |   x   |   :   |   "   |
          * |-------+-------+-------+-------+-------+-------+-------|                     |-------+-------+-------+-------+-------+-------+-------|
-         * |  F6   |  F7   |  F8   |  F9   |  F10  |   {   |   [   |                     | Enter |   ]   |   }   |   <   |   >   |   ?   | Shift |
+         * |  F6   |  F7   |  F8   |  F9   |  F10  |   -   |   [   |                     | Enter |   ]   |   x   |   <   |   >   |   ?   | Shift |
          * |-------+-------+-------+---+---+---+---+-------+-------+-------.     .-------+-------+-------+---+---+---+---+-------+-------+-------|
          * |  F11  |  F12  | (Win) |   | (英数) |   |(Lower)|(Space)| (Del) |     |(Bksp) |(Enter)|(Raise)|   | Home  |   | PgUp  | PgDn  |  End  |
          * '-------+-------+-------+---+-------+---+-------+-------+-------'     '-------+-------+-------+---+-------+---+-------+-------+-------'
@@ -147,8 +147,8 @@
             display-name = "WIN LOWER";
             bindings = <
     &kp TILDE &kp EXCL &kp AT    &kp HASH  &kp DLLR  &kp PRCNT                                             &kp CARET &kp AMPS  &kp STAR  &kp LPAR  &kp RPAR  &kp PIPE
-    &kp F1    &kp F2   &kp F3    &kp F4    &kp F5    &kp UNDER &kp MINUS                           &trans    &kp EQUAL &kp PLUS  &none     &none     &kp COLON &kp DQT
-    &kp F6    &kp F7   &kp F8    &kp F9    &kp F10   &kp LBRC  &kp LBKT                            &kp RET   &kp RBKT  &kp RBRC  &kp LT    &kp GT    &kp QMARK &kp RSHFT
+    &kp F1    &kp F2   &kp F3    &kp F4    &kp F5    &kp UNDER &kp LBRC                            &kp RBRC  &kp EQUAL &kp PLUS  &none     &none     &kp COLON &kp DQT
+    &kp F6    &kp F7   &kp F8    &kp F9    &kp F10   &kp MINUS &kp LBKT                            &kp RET   &kp RBKT  &none     &kp LT    &kp GT    &kp QMARK &kp RSHFT
     &kp F11   &kp F12  &trans    &trans    &trans    &trans    &trans                              &trans    &trans    &trans    &kp HOME  &kp PG_UP &kp PG_DN &kp END
             >;
         };
@@ -290,15 +290,15 @@
             >;
         };
 
-        // 記号と F キー。記号は Corne の Lower と同じ場所（左手の _ - { [ だけ、F キーの分 1 列右）。矢印は Raise
+        // 記号と F キー。記号はおおむね Corne の Lower と同じ場所。土台の [ ] の場所は { }（ErgoDash mini と同じ）。矢印は Raise
         /* 図（npm run keymap-diagram で作る。手で直さない）
          * MAC LOWER
          * .-------+-------+-------+-------+-------+-------.                                     .-------+-------+-------+-------+-------+-------.
          * |   ~   |   !   |   @   |   #   |   $   |   %   |                                     |   ^   |   &   |   *   |   (   |   )   |   |   |
          * |-------+-------+-------+-------+-------+-------+-------.                     .-------+-------+-------+-------+-------+-------+-------|
-         * |  F1   |  F2   |  F3   |  F4   |  F5   |   _   |   -   |                     |  (])  |   =   |   +   |   x   |   x   |   :   |   "   |
+         * |  F1   |  F2   |  F3   |  F4   |  F5   |   _   |   {   |                     |   }   |   =   |   +   |   x   |   x   |   :   |   "   |
          * |-------+-------+-------+-------+-------+-------+-------|                     |-------+-------+-------+-------+-------+-------+-------|
-         * |  F6   |  F7   |  F8   |  F9   |  F10  |   {   |   [   |                     | Enter |   ]   |   }   |   <   |   >   |   ?   | Shift |
+         * |  F6   |  F7   |  F8   |  F9   |  F10  |   -   |   [   |                     | Enter |   ]   |   x   |   <   |   >   |   ?   | Shift |
          * |-------+-------+-------+---+---+---+---+-------+-------+-------.     .-------+-------+-------+---+---+---+---+-------+-------+-------|
          * |  F11  |  F12  |(Ctrl) |   | (英数) |   |(Lower)|(Space)| (Del) |     |(Bksp) |(Enter)|(Raise)|   | Home  |   | PgUp  | PgDn  |  End  |
          * '-------+-------+-------+---+-------+---+-------+-------+-------'     '-------+-------+-------+---+-------+---+-------+-------+-------'
@@ -308,8 +308,8 @@
             display-name = "MAC LOWER";
             bindings = <
     &kp TILDE &kp EXCL &kp AT    &kp HASH  &kp DLLR  &kp PRCNT                                             &kp CARET &kp AMPS  &kp STAR  &kp LPAR  &kp RPAR  &kp PIPE
-    &kp F1    &kp F2   &kp F3    &kp F4    &kp F5    &kp UNDER &kp MINUS                           &trans    &kp EQUAL &kp PLUS  &none     &none     &kp COLON &kp DQT
-    &kp F6    &kp F7   &kp F8    &kp F9    &kp F10   &kp LBRC  &kp LBKT                            &kp RET   &kp RBKT  &kp RBRC  &kp LT    &kp GT    &kp QMARK &kp RSHFT
+    &kp F1    &kp F2   &kp F3    &kp F4    &kp F5    &kp UNDER &kp LBRC                            &kp RBRC  &kp EQUAL &kp PLUS  &none     &none     &kp COLON &kp DQT
+    &kp F6    &kp F7   &kp F8    &kp F9    &kp F10   &kp MINUS &kp LBKT                            &kp RET   &kp RBKT  &none     &kp LT    &kp GT    &kp QMARK &kp RSHFT
     &kp F11   &kp F12  &trans    &trans    &trans    &trans    &trans                              &trans    &trans    &trans    &kp HOME  &kp PG_UP &kp PG_DN &kp END
             >;
         };
