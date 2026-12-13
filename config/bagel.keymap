@@ -137,7 +137,7 @@
          * |-------+-------+-------+-------+-------+-------+-------.                     .-------+-------+-------+-------+-------+-------+-------|
          * |  F1   |  F2   |  F3   |  F4   |  F5   |   -   |   {   |                     |   }   |   +   |       |       |       |   :   |   "   |
          * |-------+-------+-------+-------+-------+-------+-------|                     |-------+-------+-------+-------+-------+-------+-------|
-         * |  F6   |  F7   |  F8   |  F9   |  F10  |   _   |       |                     | Enter |   =   |       |   <   |   >   |   ?   | Shift |
+         * |  F6   |  F7   |  F8   |  F9   |  F10  |   _   |       |                     |       |   =   |       |   <   |   >   |   ?   | Shift |
          * |-------+-------+-------+---+---+---+---+-------+-------+-------.     .-------+-------+-------+---+---+---+---+-------+-------+-------|
          * |  F11  |  F12  | (Win) |   | (英数) |   |(Lower)|(Space)| (Del) |     |(Bksp) |(Enter)|(Raise)|   | Home  |   | PgUp  | PgDn  |  End  |
          * '-------+-------+-------+---+-------+---+-------+-------+-------'     '-------+-------+-------+---+-------+---+-------+-------+-------'
@@ -148,7 +148,7 @@
             bindings = <
     &kp TILDE &kp EXCL &kp AT    &kp HASH  &kp DLLR  &kp PRCNT                                             &kp CARET &kp AMPS  &kp STAR  &kp LPAR  &kp RPAR  &kp PIPE
     &kp F1    &kp F2   &kp F3    &kp F4    &kp F5    &kp MINUS &kp LBRC                            &kp RBRC  &kp PLUS  &none     &none     &none     &kp COLON &kp DQT
-    &kp F6    &kp F7   &kp F8    &kp F9    &kp F10   &kp UNDER &none                               &kp RET   &kp EQUAL &none     &kp LT    &kp GT    &kp QMARK &kp RSHFT
+    &kp F6    &kp F7    &kp F8    &kp F9    &kp F10   &kp UNDER &none                           &none     &kp EQUAL &none     &kp LT    &kp GT    &kp QMARK &kp RSHFT
     &kp F11   &kp F12  &trans    &trans    &trans    &trans    &trans                              &trans    &trans    &trans    &kp HOME  &kp PG_UP &kp PG_DN &kp END
             >;
         };
@@ -162,7 +162,7 @@
          * |-------+-------+-------+-------+-------+-------+-------.                     .-------+-------+-------+-------+-------+-------+-------|
          * |Win+Tab|Ctrl+A |Ctrl+S | Win+D |Ctrl+F |  F3   |  F5   |                     |   }   | Left  | Down  |  Up   | Right |   :   |   "   |
          * |-------+-------+-------+-------+-------+-------+-------|                     |-------+-------+-------+-------+-------+-------+-------|
-         * | Shift |Ctrl+Z |Ctrl+X |Ctrl+C |Ctrl+V |Ctrl+Y | Space |                     | Enter |       |       |   <   |   >   |   /   | Shift |
+         * | Shift |Ctrl+Z |Ctrl+X |Ctrl+C |Ctrl+V |Ctrl+Y |       |                     |       |       |       |   <   |   >   |   /   | Shift |
          * |-------+-------+-------+---+---+---+---+-------+-------+-------.     .-------+-------+-------+---+---+---+---+-------+-------+-------|
          * |(Ctrl) |PrevTab|NextTab|   | (英数) |   |(Lower)|(Space)| (Del) |     |(Bksp) |(Enter)|(Raise)|   | Home  |   | 単語左 | 単語右 |  End  |
          * '-------+-------+-------+---+-------+---+-------+-------+-------'     '-------+-------+-------+---+-------+---+-------+-------+-------'
@@ -177,7 +177,7 @@
             bindings = <
     &kp ESC     &kp N1      &kp N2     &kp N3     &kp N4     &kp N5                                         &kp N6    &kp N7    &kp N8    &kp N9    &kp N0    &kp BSLH
     &kp LG(TAB) &kp LC(A)   &kp LC(S)  &kp LG(D)  &kp LC(F)  &kp F3     &kp F5                         &kp RBRC  &kp LEFT  &kp DOWN  &kp UP    &kp RIGHT &kp COLON &kp DQT
-    &kp LSHFT   &kp LC(Z)   &kp LC(X)  &kp LC(C)  &kp LC(V)  &kp LC(Y)  &kp SPACE                      &kp RET   &none     &none     &kp LT    &kp GT    &kp FSLH  &kp RSHFT
+    &kp LSHFT &kp LC(Z) &kp LC(X) &kp LC(C) &kp LC(V) &kp LC(Y) &none                           &none     &none     &none     &kp LT    &kp GT    &kp FSLH  &kp RSHFT
     &trans      &kp LC(LS(TAB)) &kp LC(TAB) &trans &trans    &trans     &trans                         &trans    &trans    &trans    &kp HOME  &kp LC(LEFT) &kp LC(RIGHT) &kp END
             >;
         };
@@ -242,7 +242,7 @@
          * |-------+-------+-------+-------+-------+-------+-------.                     .-------+-------+-------+-------+-------+-------+-------|
          * |Win+Tab|Ctrl+A |Ctrl+S | Win+D |Ctrl+F |  F3   |  F5   |                     |   }   | Left  | Down  |  Up   | Right |   :   |   "   |
          * |-------+-------+-------+-------+-------+-------+-------|                     |-------+-------+-------+-------+-------+-------+-------|
-         * | Shift |Ctrl+Z |Ctrl+X |Ctrl+C |Ctrl+V |Ctrl+Y | Space |                     | Enter |   -   |   =   |   <   |   >   |   /   | Shift |
+         * | Shift |Ctrl+Z |Ctrl+X |Ctrl+C |Ctrl+V |Ctrl+Y |       |                     |       |   -   |   =   |   <   |   >   |   /   | Shift |
          * |-------+-------+-------+---+---+---+---+-------+-------+-------.     .-------+-------+-------+---+---+---+---+-------+-------+-------|
          * |(Ctrl) |PrevTab|NextTab|   |       |   |(Lower)|(Space)| (Del) |     |(Bksp) |(Enter)|(Raise)|   | Home  |   | 単語左 | 単語右 |  End  |
          * '-------+-------+-------+---+-------+---+-------+-------+-------'     '-------+-------+-------+---+-------+---+-------+-------+-------'
@@ -257,7 +257,7 @@
             bindings = <
     &kp ESC     &kp N1      &kp N2     &kp N3     &kp N4     &kp N5                                         &kp N6    &kp N7    &kp N8    &kp N9    &kp N0    &kp BSLH
     &kp LG(TAB) &kp LC(A)   &kp LC(S)  &kp LG(D)  &kp LC(F)  &kp F3     &kp F5                         &kp RBRC  &kp LEFT  &kp DOWN  &kp UP    &kp RIGHT &kp COLON &kp DQT
-    &kp LSHFT   &kp LC(Z)   &kp LC(X)  &kp LC(C)  &kp LC(V)  &kp LC(Y)  &kp SPACE                      &kp RET   &kp MINUS &kp EQUAL &kp LT    &kp GT    &kp FSLH  &kp RSHFT
+    &kp LSHFT &kp LC(Z) &kp LC(X) &kp LC(C) &kp LC(V) &kp LC(Y) &none                           &none     &kp MINUS &kp EQUAL &kp LT    &kp GT    &kp FSLH  &kp RSHFT
     &trans      &kp LC(LS(TAB)) &kp LC(TAB) &trans &trans    &trans     &trans                         &trans    &trans    &trans    &kp HOME  &kp LC(LEFT) &kp LC(RIGHT) &kp END
             >;
         };
@@ -298,7 +298,7 @@
          * |-------+-------+-------+-------+-------+-------+-------.                     .-------+-------+-------+-------+-------+-------+-------|
          * |  F1   |  F2   |  F3   |  F4   |  F5   |   -   |   {   |                     |   }   |   +   |       |       |       |   :   |   "   |
          * |-------+-------+-------+-------+-------+-------+-------|                     |-------+-------+-------+-------+-------+-------+-------|
-         * |  F6   |  F7   |  F8   |  F9   |  F10  |   _   |       |                     | Enter |   =   |       |   <   |   >   |   ?   | Shift |
+         * |  F6   |  F7   |  F8   |  F9   |  F10  |   _   |       |                     |       |   =   |       |   <   |   >   |   ?   | Shift |
          * |-------+-------+-------+---+---+---+---+-------+-------+-------.     .-------+-------+-------+---+---+---+---+-------+-------+-------|
          * |  F11  |  F12  |(Ctrl) |   | (英数) |   |(Lower)|(Space)| (Del) |     |(Bksp) |(Enter)|(Raise)|   | Home  |   | PgUp  | PgDn  |  End  |
          * '-------+-------+-------+---+-------+---+-------+-------+-------'     '-------+-------+-------+---+-------+---+-------+-------+-------'
@@ -309,7 +309,7 @@
             bindings = <
     &kp TILDE &kp EXCL &kp AT    &kp HASH  &kp DLLR  &kp PRCNT                                             &kp CARET &kp AMPS  &kp STAR  &kp LPAR  &kp RPAR  &kp PIPE
     &kp F1    &kp F2   &kp F3    &kp F4    &kp F5    &kp MINUS &kp LBRC                            &kp RBRC  &kp PLUS  &none     &none     &none     &kp COLON &kp DQT
-    &kp F6    &kp F7   &kp F8    &kp F9    &kp F10   &kp UNDER &none                               &kp RET   &kp EQUAL &none     &kp LT    &kp GT    &kp QMARK &kp RSHFT
+    &kp F6    &kp F7    &kp F8    &kp F9    &kp F10   &kp UNDER &none                           &none     &kp EQUAL &none     &kp LT    &kp GT    &kp QMARK &kp RSHFT
     &kp F11   &kp F12  &trans    &trans    &trans    &trans    &trans                              &trans    &trans    &trans    &kp HOME  &kp PG_UP &kp PG_DN &kp END
             >;
         };
@@ -323,7 +323,7 @@
          * |-------+-------+-------+-------+-------+-------+-------.                     .-------+-------+-------+-------+-------+-------+-------|
          * |Ctrl+Up| Cmd+A | Cmd+S |  F11  | Cmd+F | Cmd+G | Cmd+R |                     |   }   | Left  | Down  |  Up   | Right |   :   |   "   |
          * |-------+-------+-------+-------+-------+-------+-------|                     |-------+-------+-------+-------+-------+-------+-------|
-         * | Shift | Cmd+Z | Cmd+X | Cmd+C | Cmd+V | Redo  | Space |                     | Enter |       |       |   <   |   >   |   /   | Shift |
+         * | Shift | Cmd+Z | Cmd+X | Cmd+C | Cmd+V | Redo  |       |                     |       |       |       |   <   |   >   |   /   | Shift |
          * |-------+-------+-------+---+---+---+---+-------+-------+-------.     .-------+-------+-------+---+---+---+---+-------+-------+-------|
          * | (Cmd) |PrevTab|NextTab|   | (英数) |   |(Lower)|(Space)| (Del) |     |(Bksp) |(Enter)|(Raise)|   |  行頭  |   | 単語左 | 単語右 |  行末  |
          * '-------+-------+-------+---+-------+---+-------+-------+-------'     '-------+-------+-------+---+-------+---+-------+-------+-------'
@@ -341,7 +341,7 @@
             bindings = <
     &kp ESC     &kp N1      &kp N2     &kp N3     &kp N4     &kp N5                                         &kp N6    &kp N7    &kp N8    &kp N9    &kp N0    &kp BSLH
     &kp LC(UP)  &kp LG(A)   &kp LG(S)  &kp F11    &kp LG(F)  &kp LG(G)  &kp LG(R)                      &kp RBRC  &kp LEFT  &kp DOWN  &kp UP    &kp RIGHT &kp COLON &kp DQT
-    &kp LSHFT   &kp LG(Z)   &kp LG(X)  &kp LG(C)  &kp LG(V)  &kp LG(LS(Z)) &kp SPACE                   &kp RET   &none     &none     &kp LT    &kp GT    &kp FSLH  &kp RSHFT
+    &kp LSHFT &kp LG(Z) &kp LG(X) &kp LG(C) &kp LG(V) &kp LG(LS(Z)) &none                       &none     &none     &none     &kp LT    &kp GT    &kp FSLH  &kp RSHFT
     &trans      &kp LC(LS(TAB)) &kp LC(TAB) &trans &trans    &trans     &trans                         &trans    &trans    &trans    &kp LG(LEFT) &kp LA(LEFT) &kp LA(RIGHT) &kp LG(RIGHT)
             >;
         };
