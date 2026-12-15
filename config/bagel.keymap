@@ -130,7 +130,8 @@
         };
 
         // 記号と F キー。記号はおおむね Corne の Lower と同じ場所。土台の [ ] の場所は { }（ErgoDash mini と同じ）。矢印は Raise
-        // 今は MAC_LOWER と同じ中身。日本語配列用のキーコードに直す予定
+        // 右手の一番下の段：行頭・単語左・単語右・行末（Home・Ctrl+←・Ctrl+→・End。Mac の Lower と同じ場所）
+        // 記号は MAC_LOWER と同じ中身。日本語配列用のキーコードに直す予定
         /* 図（npm run keymap-diagram で作る。手で直さない）
          * WIN LOWER（修飾キーは Windows の呼び方）
          * .-------+-------+-------+-------+-------+-------.                                     .-------+-------+-------+-------+-------+-------.
@@ -140,9 +141,11 @@
          * |-------+-------+-------+-------+-------+-------+-------|                     |-------+-------+-------+-------+-------+-------+-------|
          * |  F6   |  F7   |  F8   |  F9   |  F10  |   _   |       |                     |       |   =   |       |   <   |   >   |   ?   | Shift |
          * |-------+-------+-------+---+---+---+---+-------+-------+-------.     .-------+-------+-------+---+---+---+---+-------+-------+-------|
-         * |  F11  |  F12  | (Win) |   | (英数) |   |(Lower)|(Space)| (Del) |     |(Bksp) |(Enter)|(Raise)|   | Home  |   | PgUp  | PgDn  |  End  |
+         * |  F11  |  F12  | (Win) |   | (英数) |   |(Lower)|(Space)| (Del) |     |(Bksp) |(Enter)|(Raise)|   | Home  |   | 単語左 | 単語右 |  End  |
          * '-------+-------+-------+---+-------+---+-------+-------+-------'     '-------+-------+-------+---+-------+---+-------+-------+-------'
          * Lower・Raise = 押している間、そのモードの Lower・Raise
+         * 単語左 = Ctrl+Left
+         * 単語右 = Ctrl+Right
          */
         win_lower_layer {
             display-name = "WIN LOWER";
@@ -150,12 +153,12 @@
     &kp TILDE &kp EXCL &kp AT    &kp HASH  &kp DLLR  &kp PRCNT                                             &kp CARET &kp AMPS  &kp STAR  &kp LPAR  &kp RPAR  &kp PIPE
     &kp F1    &kp F2   &kp F3    &kp F4    &kp F5    &kp MINUS &kp LBRC                            &kp RBRC  &kp PLUS  &none     &none     &none     &kp COLON &kp DQT
     &kp F6    &kp F7    &kp F8    &kp F9    &kp F10   &kp UNDER &none                           &none     &kp EQUAL &none     &kp LT    &kp GT    &kp QMARK &kp RSHFT
-    &kp F11   &kp F12  &trans    &trans    &trans    &trans    &trans                              &trans    &trans    &trans    &kp HOME  &kp PG_UP &kp PG_DN &kp END
+    &kp F11   &kp F12  &trans    &trans    &trans    &trans    &trans                              &trans    &trans    &trans    &kp HOME  &kp LC(LEFT) &kp LC(RIGHT) &kp END
             >;
         };
 
         // 数字・ショートカット（Windows 用）。Mac の Cmd の代わりに Ctrl
-        // 右手の一番下の段：行頭・単語左・単語右・行末（Home・Ctrl+←・Ctrl+→・End。Mac の Raise と同じ場所）
+        // 右手の一番下の段は何もしない（行頭・単語移動は Lower に移した。Raise と同時に押すと押しづらいため）
         /* 図（npm run keymap-diagram で作る。手で直さない）
          * WIN RAISE（修飾キーは Windows の呼び方）
          * .-------+-------+-------+-------+-------+-------.                                     .-------+-------+-------+-------+-------+-------.
@@ -165,13 +168,11 @@
          * |-------+-------+-------+-------+-------+-------+-------|                     |-------+-------+-------+-------+-------+-------+-------|
          * | Shift |Ctrl+Z |Ctrl+X |Ctrl+C |Ctrl+V |Ctrl+Y |       |                     |       |       |       |   <   |   >   |   /   | Shift |
          * |-------+-------+-------+---+---+---+---+-------+-------+-------.     .-------+-------+-------+---+---+---+---+-------+-------+-------|
-         * |(Ctrl) |PrevTab|NextTab|   | (英数) |   |(Lower)|(Space)| (Del) |     |(Bksp) |(Enter)|(Raise)|   | Home  |   | 単語左 | 単語右 |  End  |
+         * |(Ctrl) |PrevTab|NextTab|   | (英数) |   |(Lower)|(Space)| (Del) |     |(Bksp) |(Enter)|(Raise)|   |       |   |       |       |       |
          * '-------+-------+-------+---+-------+---+-------+-------+-------'     '-------+-------+-------+---+-------+---+-------+-------+-------'
          * PrevTab = Ctrl+Sft+Tab
          * NextTab = Ctrl+Tab
          * Lower・Raise = 押している間、そのモードの Lower・Raise
-         * 単語左 = Ctrl+Left
-         * 単語右 = Ctrl+Right
          */
         win_raise_layer {
             display-name = "WIN RAISE";
@@ -179,7 +180,7 @@
     &kp ESC     &kp N1      &kp N2     &kp N3     &kp N4     &kp N5                                         &kp N6    &kp N7    &kp N8    &kp N9    &kp N0    &kp BSLH
     &kp LG(TAB) &kp LC(A)   &kp LC(S)  &kp LG(D)  &kp LC(F)  &kp F3     &kp F5                         &kp RBRC  &kp LEFT  &kp DOWN  &kp UP    &kp RIGHT &kp COLON &kp DQT
     &kp LSHFT &kp LC(Z) &kp LC(X) &kp LC(C) &kp LC(V) &kp LC(Y) &none                           &none     &none     &none     &kp LT    &kp GT    &kp FSLH  &kp RSHFT
-    &trans      &kp LC(LS(TAB)) &kp LC(TAB) &trans &trans    &trans     &trans                         &trans    &trans    &trans    &kp HOME  &kp LC(LEFT) &kp LC(RIGHT) &kp END
+    &trans      &kp LC(LS(TAB)) &kp LC(TAB) &trans &trans    &trans     &trans                         &trans    &trans    &trans    &none     &none     &none     &none
             >;
         };
 
@@ -235,7 +236,7 @@
             >;
         };
 
-        // ゲーム用の Raise。今は WIN RAISE と同じ中身
+        // ゲーム用の Raise。以前の WIN RAISE をもとにしたもの（右手の一番下の段の行頭・単語移動もここには残す）
         /* 図（npm run keymap-diagram で作る。手で直さない）
          * GAME RAISE（修飾キーは Windows の呼び方）
          * .-------+-------+-------+-------+-------+-------.                                     .-------+-------+-------+-------+-------+-------.
@@ -292,6 +293,7 @@
         };
 
         // 記号と F キー。記号はおおむね Corne の Lower と同じ場所。土台の [ ] の場所は { }（ErgoDash mini と同じ）。矢印は Raise
+        // 右手の一番下の段：行頭・単語左・単語右・行末（Cmd+←・Opt+←・Opt+→・Cmd+→。Mac は Home・End でカーソルが動かないため）
         /* 図（npm run keymap-diagram で作る。手で直さない）
          * MAC LOWER
          * .-------+-------+-------+-------+-------+-------.                                     .-------+-------+-------+-------+-------+-------.
@@ -301,9 +303,13 @@
          * |-------+-------+-------+-------+-------+-------+-------|                     |-------+-------+-------+-------+-------+-------+-------|
          * |  F6   |  F7   |  F8   |  F9   |  F10  |   _   |       |                     |       |   =   |       |   <   |   >   |   ?   | Shift |
          * |-------+-------+-------+---+---+---+---+-------+-------+-------.     .-------+-------+-------+---+---+---+---+-------+-------+-------|
-         * |  F11  |  F12  |(Ctrl) |   | (英数) |   |(Lower)|(Space)| (Del) |     |(Bksp) |(Enter)|(Raise)|   | Home  |   | PgUp  | PgDn  |  End  |
+         * |  F11  |  F12  |(Ctrl) |   | (英数) |   |(Lower)|(Space)| (Del) |     |(Bksp) |(Enter)|(Raise)|   |  行頭  |   | 単語左 | 単語右 |  行末  |
          * '-------+-------+-------+---+-------+---+-------+-------+-------'     '-------+-------+-------+---+-------+---+-------+-------+-------'
          * Lower・Raise = 押している間、そのモードの Lower・Raise
+         * 行頭 = Cmd+Left
+         * 単語左 = Opt+Left
+         * 単語右 = Opt+Right
+         * 行末 = Cmd+Right
          */
         mac_lower_layer {
             display-name = "MAC LOWER";
@@ -311,12 +317,12 @@
     &kp TILDE &kp EXCL &kp AT    &kp HASH  &kp DLLR  &kp PRCNT                                             &kp CARET &kp AMPS  &kp STAR  &kp LPAR  &kp RPAR  &kp PIPE
     &kp F1    &kp F2   &kp F3    &kp F4    &kp F5    &kp MINUS &kp LBRC                            &kp RBRC  &kp PLUS  &none     &none     &none     &kp COLON &kp DQT
     &kp F6    &kp F7    &kp F8    &kp F9    &kp F10   &kp UNDER &none                           &none     &kp EQUAL &none     &kp LT    &kp GT    &kp QMARK &kp RSHFT
-    &kp F11   &kp F12  &trans    &trans    &trans    &trans    &trans                              &trans    &trans    &trans    &kp HOME  &kp PG_UP &kp PG_DN &kp END
+    &kp F11   &kp F12  &trans    &trans    &trans    &trans    &trans                              &trans    &trans    &trans    &kp LG(LEFT) &kp LA(LEFT) &kp LA(RIGHT) &kp LG(RIGHT)
             >;
         };
 
         // 数字・ショートカット（ErgoDash mini の Raise）
-        // 右手の一番下の段：行頭・単語左・単語右・行末（Cmd+←・Opt+←・Opt+→・Cmd+→。Mac は Home・End でカーソルが動かないため）
+        // 右手の一番下の段は何もしない（行頭・単語移動は Lower に移した。Raise と同時に押すと押しづらいため）
         // N・M の場所：縮小・拡大（Cmd+-・Cmd+=、VS Code など）
         /* 図（npm run keymap-diagram で作る。手で直さない）
          * MAC RAISE
@@ -327,16 +333,12 @@
          * |-------+-------+-------+-------+-------+-------+-------|                     |-------+-------+-------+-------+-------+-------+-------|
          * | Shift | Cmd+Z | Cmd+X | Cmd+C | Cmd+V | Redo  |       |                     |       | Cmd+- | Cmd+= |   <   |   >   |   /   | Shift |
          * |-------+-------+-------+---+---+---+---+-------+-------+-------.     .-------+-------+-------+---+---+---+---+-------+-------+-------|
-         * | (Cmd) |PrevTab|NextTab|   | (英数) |   |(Lower)|(Space)| (Del) |     |(Bksp) |(Enter)|(Raise)|   |  行頭  |   | 単語左 | 単語右 |  行末  |
+         * | (Cmd) |PrevTab|NextTab|   | (英数) |   |(Lower)|(Space)| (Del) |     |(Bksp) |(Enter)|(Raise)|   |       |   |       |       |       |
          * '-------+-------+-------+---+-------+---+-------+-------+-------'     '-------+-------+-------+---+-------+---+-------+-------+-------'
          * Redo = Cmd+Sft+Z
          * PrevTab = Ctrl+Sft+Tab
          * NextTab = Ctrl+Tab
          * Lower・Raise = 押している間、そのモードの Lower・Raise
-         * 行頭 = Cmd+Left
-         * 単語左 = Opt+Left
-         * 単語右 = Opt+Right
-         * 行末 = Cmd+Right
          */
         mac_raise_layer {
             display-name = "MAC RAISE";
@@ -344,7 +346,7 @@
     &kp ESC     &kp N1      &kp N2     &kp N3     &kp N4     &kp N5                                         &kp N6    &kp N7    &kp N8    &kp N9    &kp N0    &kp BSLH
     &kp LC(UP)  &kp LG(A)   &kp LG(S)  &kp F11    &kp LG(F)  &kp LG(G)  &kp LG(R)                      &kp RBRC  &kp LEFT  &kp DOWN  &kp UP    &kp RIGHT &kp COLON &kp DQT
     &kp LSHFT &kp LG(Z) &kp LG(X) &kp LG(C) &kp LG(V) &kp LG(LS(Z)) &none                       &none     &kp LG(MINUS) &kp LG(EQUAL) &kp LT    &kp GT    &kp FSLH  &kp RSHFT
-    &trans      &kp LC(LS(TAB)) &kp LC(TAB) &trans &trans    &trans     &trans                         &trans    &trans    &trans    &kp LG(LEFT) &kp LA(LEFT) &kp LA(RIGHT) &kp LG(RIGHT)
+    &trans      &kp LC(LS(TAB)) &kp LC(TAB) &trans &trans    &trans     &trans                         &trans    &trans    &trans    &none     &none     &none     &none
             >;
         };
 
